@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#1a3a6e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MTI Demand">
+<link rel="manifest" id="pwa-manifest">
+<title>MTI Material Demand Notes</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f0f2f6;color:#1a1a2e;min-height:100vh}
+.app{max-width:980px;margin:0 auto;padding:1rem}
+.hdr{background:#1a3a6e;color:#fff;padding:1rem 1.5rem;border-radius:12px;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.hdr h1{font-size:17px;font-weight:700}.hdr p{font-size:11px;opacity:.6;margin-top:2px}
+.rpill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:5px 16px;border-radius:20px;font-size:14px;font-weight:700;letter-spacing:.06em}
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1rem}
+.sc{background:#fff;border:1px solid #e2e5eb;border-radius:10px;padding:12px;text-align:center}
+.sn{font-size:22px;font-weight:700;color:#1a3a6e}.sl{font-size:11px;color:#999;margin-top:2px}
+.tabs{display:flex;gap:4px;background:#fff;padding:4px;border-radius:10px;margin-bottom:1rem;border:1px solid #e2e5eb}
+.tab{flex:1;padding:9px;text-align:center;font-size:13px;cursor:pointer;border-radius:7px;border:none;background:transparent;color:#777;font-weight:500;transition:all .15s}
+.tab.on{background:#1a3a6e;color:#fff}
+.card{background:#fff;border:1px solid #e2e5eb;border-radius:10px;padding:1.2rem;margin-bottom:1rem}
+.ct{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#aaa;margin-bottom:10px}
+.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+label{display:block;font-size:11px;color:#999;margin-bottom:3px;font-weight:500}
+input,select,textarea{width:100%;padding:8px 10px;font-size:13px;border:1px solid #dde0e8;border-radius:7px;background:#fff;color:#1a1a2e;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1a3a6e;box-shadow:0 0 0 3px rgba(26,58,110,.07)}
+.sw{position:relative;margin-bottom:8px}
+.sw input{padding-left:36px;font-size:14px;border:1.5px solid #1a3a6e}
+.si{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
+.flt{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.flt select{font-size:12px;padding:6px 8px;flex:1;min-width:110px}
+.dd{background:#fff;border:1px solid #d0d5e0;border-radius:9px;max-height:270px;overflow-y:auto;box-shadow:0 6px 24px rgba(0,0,0,.11);margin-top:2px;position:relative;z-index:100}
+.di{padding:10px 14px;cursor:pointer;border-bottom:1px solid #f2f4f8;transition:background .1s}
+.di:last-child{border-bottom:none}
+.di:hover{background:#f0f4ff}
+.dn{font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dm{font-size:11px;color:#888;margin-top:2px}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700}
+.bt{background:#deeaff;color:#1a3a6e}.bm{background:#d6f5e3;color:#1a6e3a}.btm{background:#fff0d6;color:#7a4f00}
+.nores{padding:18px;text-align:center;font-size:13px;color:#bbb}
+.plist{margin-top:10px}
+.prow{background:#f8f9fc;border:1px solid #e8eaf0;border-radius:9px;margin-bottom:8px;overflow:hidden}
+.ptop{display:grid;grid-template-columns:1fr 80px 36px;gap:8px;align-items:center;padding:10px 12px}
+.pcalc{background:#eef3ff;border-top:1px solid #dce6f8;padding:8px 14px;display:flex;gap:18px;flex-wrap:wrap}
+.ci{display:flex;flex-direction:column;gap:1px}
+.cl{font-size:10px;color:#7a9acc;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.cv{font-size:13px;font-weight:700;color:#1a3a6e}
+.pname{font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.4}
+.pmeta{font-size:11px;color:#888;margin-top:2px}
+.dpill{background:#fff8e6;color:#7a4f00;border:1px solid #f5e0a0;font-size:10px;padding:2px 7px;border-radius:4px;font-weight:600}
+.qi{padding:6px 8px;font-size:14px;font-weight:600;text-align:center;border-radius:6px;border:1px solid #d0d5e0;width:100%}
+.rb{background:none;border:none;cursor:pointer;color:#c0392b;font-size:22px;line-height:1;padding:0 4px;opacity:.5;transition:opacity .15s}
+.rb:hover{opacity:1}
+.empty{text-align:center;padding:2.5rem;color:#ccc;font-size:13px;line-height:1.8}
+.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:1rem;flex-wrap:wrap}
+.btn{padding:9px 20px;border-radius:8px;font-size:13px;cursor:pointer;border:1px solid #d0d5e0;background:#fff;color:#333;font-weight:500;transition:all .15s}
+.btn:hover{background:#f4f5f7}
+.bblu{background:#1a3a6e;color:#fff;border-color:#1a3a6e}.bblu:hover{background:#152e58}
+.bout{border-color:#1a3a6e;color:#1a3a6e}.bout:hover{background:#f0f4ff}
+.bred{border-color:#e74c3c;color:#e74c3c}.bred:hover{background:#fef0ef}
+.bgray{border-color:#999;color:#666}.bgray:hover{background:#f4f4f4}
+.hcard{background:#fff;border:1px solid #e2e5eb;border-radius:10px;margin-bottom:10px;overflow:hidden;transition:box-shadow .15s}
+.hcard:hover{box-shadow:0 2px 12px rgba(26,58,110,.1)}
+.hcard-top{padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hcard-meta{flex:1}
+.hcard-ref{font-size:14px;font-weight:700;color:#1a3a6e;margin-bottom:3px}
+.hcard-info{font-size:12px;color:#888}
+.hcard-actions{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.iBtn{padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;border:1px solid #e2e5eb;background:#f8f9fb;color:#555;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
+.iBtn:hover{background:#f0f4ff;border-color:#1a3a6e;color:#1a3a6e}
+.iBtn.del:hover{background:#fef0ef;border-color:#e74c3c;color:#e74c3c}
+.opill{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700;background:#d6f5e3;color:#1a6e3a}
+.sumbar{background:#eef3ff;border:1px solid #dce6f8;border-radius:9px;padding:10px 14px;margin-bottom:1rem;display:flex;gap:20px;flex-wrap:wrap}
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:9999;pointer-events:none}
+.toast{background:#1a3a6e;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 16px rgba(26,58,110,.3);animation:slideUp .3s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:1rem}
+.modal{background:#fff;border-radius:14px;padding:1.5rem;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.2)}
+.modal h3{font-size:16px;font-weight:700;margin-bottom:8px}
+.modal p{font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.5}
+.modal-acts{display:flex;gap:8px;justify-content:flex-end}
+.edit-banner{background:#fff8e6;border:1.5px solid #f5c842;border-radius:10px;padding:10px 14px;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7a4f00;font-weight:500}
+/* Loading / error states */
+.loading-box{text-align:center;padding:3rem 1rem}
+.spinner{width:36px;height:36px;border:3px solid #e2e5eb;border-top-color:#1a3a6e;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err-box{background:#fff5f5;border:1px solid #fcc;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:13px;color:#a32d2d}
+.ok-box{background:#f0fff4;border:1px solid #a8e6c0;border-radius:10px;padding:10px 14px;margin-bottom:1rem;font-size:13px;color:#1a6e3a;display:flex;align-items:center;gap:8px}
+/* Settings tab */
+.set-row{margin-bottom:1rem}
+.set-row label{font-size:12px;color:#555;margin-bottom:4px;font-weight:600}
+.set-row input{font-size:13px}
+.set-hint{font-size:11px;color:#aaa;margin-top:4px;line-height:1.5}
+.pwa-bar{position:fixed;bottom:0;left:0;right:0;background:#1a3a6e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:8888;box-shadow:0 -2px 16px rgba(0,0,0,.2)}
+.pwa-bar p{font-size:13px;font-weight:500}
+.pwa-bar small{font-size:11px;opacity:.7;display:block;margin-top:2px}
+.sync-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sync-dot.green{background:#27ae60}
+.sync-dot.red{background:#e74c3c}
+.sync-dot.yellow{background:#f39c12;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+@media print{.noprint{display:none!important}body{background:#fff}.printonly{display:block!important}}
+.printonly{display:none}
+@media(max-width:600px){.g4{grid-template-columns:1fr 1fr}.srow{grid-template-columns:1fr 1fr}.hcard-actions{width:100%}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="printarea" class="printonly"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
+<script type="text/babel">
+const { useState, useEffect, useRef, useCallback } = React;
+
+// ── Constants ─────────────────────────────────────────────────────────
+const CUSTOMERS = ['ATPS','BM Cougartron','Cure Bionics','GST Group','MPO BV','MTA BV','Xanadu'];
+const PROCESSES = ['Turning','Milling','Turn-Mill','Turning , Milling'];
+const MATERIALS = ['Aluminum 6063/6082','Aluminum 7075','Brass','Bronze DIN 2.1090','Copper',
+  'Delrin/POM C','Mild Steel','Nylon 6/PA','PEEK','PTFE plastic','Stainless Steel 304',
+  'Stainless Steel 316','Stainless steel 410','Titanium Grade 5 Round Bar'];
+const STORE_KEY = 'mti_v10';
+const SETTINGS_KEY = 'mti_settings_v1';
+
+// ── Helpers ───────────────────────────────────────────────────────────
+function calcMat(p, qty) {
+  const bL = p.bL || 0, tL = Math.round(bL * qty * 10) / 10;
+  const den = p.den || 7.85;
+  let wt = 0, sd = '';
+  if (p.bD) {
+    wt = Math.round((Math.PI/4)*Math.pow(p.bD/10,2)*(tL/10)*den/1000*1000)/1000;
+    sd = `\u00D8${p.bD}mm Round Bar`;
+  } else if (p.bW && p.bH) {
+    wt = Math.round((tL/10)*(p.bW/10)*(p.bH/10)*den/1000*1000)/1000;
+    sd = `${p.bW}\u00D7${p.bH}mm Flat Bar`;
+  }
+  return { tL, wt, sd };
+}
+
+function bc(proc) {
+  if (!proc) return 'bt';
+  if (proc.includes('Turn-Mill') || proc.includes('Turn , Mill')) return 'btm';
+  if (proc.includes('Mill')) return 'bm';
+  return 'bt';
+}
+
+function fmtRef(n) { return 'MDN-' + String(n).padStart(4,'0'); }
+
+function loadStore() {
+  try { const d = JSON.parse(localStorage.getItem(STORE_KEY)||'{}'); return {counter:d.c||1, notes:d.n||[]}; }
+  catch { return {counter:1, notes:[]}; }
+}
+function saveStore(c, n) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({c, n})); } catch {}
+}
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}'); }
+  catch { return {}; }
+}
+function saveSettings(s) {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(s)); } catch {}
+}
+
+// ── Google Sheets Fetcher ─────────────────────────────────────────────
+// Fetches from a Google Apps Script Web App URL
+// The Apps Script must return JSON in the format described in Settings tab
+async function fetchPartsFromSheet(url) {
+  const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=getParts&t=' + Date.now());
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  if (!Array.isArray(json)) throw new Error('Expected array from Apps Script');
+  return json.map(r => ({
+    id:   String(r.PartID   || r.id   || ''),
+    pn:   String(r.PartNumber|| r.pn  || ''),
+    name: String(r.PartName  || r.name|| ''),
+    mat:  String(r.Material  || r.mat || ''),
+    proc: String(r.Process   || r.proc|| ''),
+    cust: String(r.Customer  || r.cust|| ''),
+    den:  parseFloat(r.Density || r.den) || 7.85,
+    bD:   parseFloat(r.BlankDiameter || r.bD) || null,
+    bL:   parseFloat(r.BlankLength   || r.bL) || null,
+    bW:   parseFloat(r.BlankWidth    || r.bW) || null,
+    bH:   parseFloat(r.BlankHeight   || r.bH) || null,
+  })).filter(r => r.id && r.name);
+}
+
+// ── Print HTML builder ────────────────────────────────────────────────
+function buildPrintHTML(note) {
+  const rows = note.pts.map(p => {
+    const c = calcMat(p, p.qty);
+    return `<tr style="border-bottom:1px solid #eee">
+      <td style="padding:7px 8px">${p.id}</td><td style="padding:7px 8px">${p.pn}</td>
+      <td style="padding:7px 8px"><strong>${p.name}</strong></td>
+      <td style="padding:7px 8px">${p.mat}</td><td style="padding:7px 8px">${p.proc}</td>
+      <td style="padding:7px 8px;text-align:center"><strong>${p.qty}</strong></td>
+      <td style="padding:7px 8px">${c.sd||'--'}</td>
+      <td style="padding:7px 8px;text-align:right">${c.tL?c.tL+' mm':'--'}</td>
+      <td style="padding:7px 8px;text-align:right">${c.wt?c.wt+' kg':'--'}</td>
+    </tr>`;
+  }).join('');
+  const tq = note.pts.reduce((s,p)=>s+p.qty,0);
+  const tw = note.pts.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
+  return `<div style="font-family:Arial,sans-serif;max-width:860px;margin:0 auto;padding:28px;font-size:12px">
+    <div style="display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:3px solid #1a3a6e;margin-bottom:16px">
+      <div><div style="font-size:24px;font-weight:800;color:#1a3a6e">MTI</div><div style="font-size:10px;color:#aaa;margin-top:2px">CNC Machined Parts</div></div>
+      <div style="text-align:right"><div style="font-size:20px;font-weight:800;color:#1a3a6e">${note.ref}</div>
+      <div style="font-size:11px;color:#aaa;font-weight:600;letter-spacing:.04em">MATERIAL DEMAND NOTE</div></div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px">
+      <tr><td style="color:#999;width:100px">Order Ref.</td><td style="font-weight:700;padding-right:16px">${note.or}</td>
+      <td style="color:#999;width:80px">Customer</td><td style="font-weight:700;padding-right:16px">${note.cu}</td>
+      <td style="color:#999;width:40px">Date</td><td style="font-weight:700">${note.dt}</td></tr>
+      <tr><td style="color:#999;padding-top:4px">Prepared by</td>
+      <td colspan="5" style="padding-top:4px"><strong>${note.pb}</strong>${note.rm?' &mdash; '+note.rm:''}</td></tr>
+    </table>
+    <table style="width:100%;border-collapse:collapse;font-size:11px">
+      <thead><tr style="background:#1a3a6e;color:#fff">
+        <th style="padding:8px;text-align:left">Part ID</th><th style="padding:8px;text-align:left">Part No.</th>
+        <th style="padding:8px;text-align:left">Part Name</th><th style="padding:8px;text-align:left">Material</th>
+        <th style="padding:8px;text-align:left">Process</th><th style="padding:8px;text-align:center">Qty</th>
+        <th style="padding:8px;text-align:left">Stock Type</th><th style="padding:8px;text-align:right">Length Reqd.</th>
+        <th style="padding:8px;text-align:right">Est. Weight</th></tr></thead>
+      <tbody>${rows}</tbody>
+      <tfoot><tr style="background:#eef3ff;font-weight:700">
+        <td colspan="5" style="padding:8px;text-align:right;color:#1a3a6e">TOTAL</td>
+        <td style="padding:8px;text-align:center">${tq} pcs</td><td></td><td></td>
+        <td style="padding:8px;text-align:right;color:#1a3a6e">${(Math.round(tw*1000)/1000).toFixed(3)} kg</td>
+      </tr></tfoot>
+    </table>
+    <div style="margin-top:36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;font-size:11px">
+      <div style="border-top:1px solid #ccc;padding-top:8px;text-align:center;color:#999">Prepared by<br><br></div>
+      <div style="border-top:1px solid #ccc;padding-top:8px;text-align:center;color:#999">Checked by<br><br></div>
+      <div style="border-top:1px solid #ccc;padding-top:8px;text-align:center;color:#999">Approved by<br><br></div>
+    </div>
+    <div style="margin-top:12px;font-size:10px;color:#ccc;display:flex;justify-content:space-between;border-top:1px solid #f0f0f0;padding-top:8px">
+      <span>MTI Material Demand App</span><span>Printed: ${new Date().toLocaleString()}</span>
+    </div>
+  </div>`;
+}
+
+function doPrint(note) {
+  document.getElementById('printarea').innerHTML = buildPrintHTML(note);
+  window.print();
+}
+
+// ── Confirm Modal ─────────────────────────────────────────────────────
+function ConfirmModal({ title, message, onConfirm, onCancel, danger }) {
+  return (
+    <div className="overlay" onClick={onCancel}>
+      <div className="modal" onClick={e=>e.stopPropagation()}>
+        <h3>{title}</h3><p>{message}</p>
+        <div className="modal-acts">
+          <button className="btn" onClick={onCancel}>Cancel</button>
+          <button className={`btn ${danger?'bred':'bblu'}`} onClick={onConfirm}>{danger?'Delete':'Confirm'}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────
+function Toast({ msg }) {
+  return <div className="toast-wrap"><div className="toast">{msg}</div></div>;
+}
+
+// ── CalcBar ───────────────────────────────────────────────────────────
+function CalcBar({ p }) {
+  const c = calcMat(p, p.qty);
+  if (!c.tL) return null;
+  return (
+    <div className="pcalc">
+      <div className="ci"><div className="cl">Stock Type</div><div className="cv">{c.sd}</div></div>
+      <div className="ci">
+        <div className="cl">Total Length</div>
+        <div className="cv">{c.tL}mm <span style={{fontSize:11,color:'#7a9acc',fontWeight:400}}>({p.bL}mm × {p.qty} pcs)</span></div>
+      </div>
+      <div className="ci"><div className="cl">Est. Weight</div><div className="cv">{c.wt} kg</div></div>
+      <div className="ci"><div className="cl">Material</div><div className="cv">{p.mat}</div></div>
+    </div>
+  );
+}
+
+// ── PartRow ───────────────────────────────────────────────────────────
+function PartRow({ p, idx, onQty, onRemove }) {
+  const dl = p.bD ? `\u00D8${p.bD}mm Round Bar` : (p.bW&&p.bH ? `${p.bW}\u00D7${p.bH}mm Flat Bar` : '');
+  return (
+    <div className="prow">
+      <div className="ptop">
+        <div>
+          <div className="pname">
+            <span className={`badge ${bc(p.proc)}`}>{p.proc}</span>
+            {p.name}
+            <span style={{fontSize:11,color:'#bbb',marginLeft:4}}>{p.id}</span>
+            {dl && <span className="dpill">{dl}</span>}
+          </div>
+          <div className="pmeta">{p.pn}{p.mat?` · ${p.mat}`:''}{p.bL?` · Blank: ${p.bL}mm`:''}</div>
+        </div>
+        <input className="qi" type="number" min="1" value={p.qty}
+          onChange={e=>onQty(idx, parseInt(e.target.value)||1)} />
+        <button className="rb" onClick={()=>onRemove(idx)}>&times;</button>
+      </div>
+      <CalcBar p={p} />
+    </div>
+  );
+}
+
+// ── SearchDropdown ────────────────────────────────────────────────────
+function SearchDropdown({ results, onSelect }) {
+  if (!results.length) return <div className="dd"><div className="nores">No parts found</div></div>;
+  return (
+    <div className="dd">
+      {results.map(r => {
+        const c = calcMat(r, 1);
+        const ds = r.bL ? `${r.bL}mm ${c.sd||''}` : '';
+        return (
+          <div key={r.id} className="di" onMouseDown={e=>{e.preventDefault();onSelect(r);}}>
+            <div className="dn">
+              <span className={`badge ${bc(r.proc)}`}>{r.proc}</span>
+              {r.name}
+              <span style={{fontSize:11,color:'#bbb',marginLeft:4}}>{r.id}</span>
+            </div>
+            <div className="dm">{r.pn}{r.mat?` · ${r.mat}`:''}{ds?` · Blank: ${ds}`:''}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+// ── NoteForm ──────────────────────────────────────────────────────────
+function NoteForm({ db, counter, initial, onSave, onCancelEdit, showToast }) {
+  const [items, setItems]       = useState(initial ? JSON.parse(JSON.stringify(initial.pts)) : []);
+  const [orderRef, setOrderRef] = useState(initial?.or !== '--' ? initial?.or||'' : '');
+  const [customer, setCustomer] = useState(initial?.cu !== '--' ? initial?.cu||'' : '');
+  const [date, setDate]         = useState(initial?.dt || new Date().toISOString().slice(0,10));
+  const [prepBy, setPrepBy]     = useState(initial?.pb !== '--' ? initial?.pb||'' : '');
+  const [remarks, setRemarks]   = useState(initial?.rm || '');
+  const [q, setQ]               = useState('');
+  const [showDD, setShowDD]     = useState(false);
+  const [fProc, setFProc]       = useState('');
+  const [fMat, setFMat]         = useState('');
+  const [fCust, setFCust]       = useState('');
+  const searchRef               = useRef(null);
+  const isEdit                  = !!initial;
+
+  useEffect(()=>{
+    function h(e){if(searchRef.current&&!searchRef.current.contains(e.target))setShowDD(false);}
+    document.addEventListener('mousedown',h);
+    return ()=>document.removeEventListener('mousedown',h);
+  },[]);
+
+  const results = useCallback(()=>{
+    if(!q.trim()) return [];
+    const ql=q.toLowerCase();
+    return db.filter(r=>
+      (!fProc||r.proc===fProc)&&(!fMat||r.mat.toLowerCase().includes(fMat.toLowerCase()))&&
+      (!fCust||r.cust.toLowerCase().includes(fCust.toLowerCase()))&&
+      (r.name.toLowerCase().includes(ql)||r.pn.toLowerCase().includes(ql)||
+       r.id.toLowerCase().includes(ql)||r.mat.toLowerCase().includes(ql))
+    ).slice(0,14);
+  },[q,fProc,fMat,fCust,db]);
+
+  function addPart(r){
+    if(items.find(x=>x.id===r.id)){showToast('Already added');return;}
+    setItems(prev=>[...prev,{...r,qty:1}]);
+    setQ('');setShowDD(false);
+  }
+
+  const totalWt = items.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
+
+  function handleSave(){
+    if(!items.length){showToast('Add at least one part');return;}
+    const note={ref:isEdit?initial.ref:fmtRef(counter),or:orderRef||'--',cu:customer||'--',
+      pb:prepBy||'--',dt:date,rm:remarks,pts:[...items]};
+    onSave(note,isEdit);
+    if(!isEdit){setItems([]);setOrderRef('');setCustomer('');setPrepBy('');setRemarks('');}
+  }
+
+  function handlePrint(){
+    if(!items.length){showToast('Add at least one part first');return;}
+    doPrint({ref:isEdit?initial.ref:fmtRef(counter),or:orderRef||'--',cu:customer||'--',
+      pb:prepBy||'--',dt:date,rm:remarks,pts:items});
+  }
+
+  const res = results();
+
+  return (
+    <>
+      {isEdit&&<div className="edit-banner"><span>✏️ Editing {initial.ref}</span>
+        <button className="btn" style={{padding:'5px 12px',fontSize:12}} onClick={onCancelEdit}>✕ Cancel Edit</button></div>}
+      <div className="card">
+        <div className="ct">Note Details</div>
+        <div className="g4">
+          <div><label>Order / Customer Ref.</label><input value={orderRef} onChange={e=>setOrderRef(e.target.value)} placeholder="e.g. ORD-2026-045"/></div>
+          <div><label>Customer</label>
+            <select value={customer} onChange={e=>setCustomer(e.target.value)}>
+              <option value="">-- Select --</option>
+              {CUSTOMERS.map(c=><option key={c}>{c}</option>)}
+            </select>
+          </div>
+          <div><label>Date</label><input type="date" value={date} onChange={e=>setDate(e.target.value)}/></div>
+          <div><label>Prepared by</label><input value={prepBy} onChange={e=>setPrepBy(e.target.value)} placeholder="Name"/></div>
+        </div>
+        <div><label>Remarks</label><input value={remarks} onChange={e=>setRemarks(e.target.value)} placeholder="e.g. Urgent delivery by Friday"/></div>
+      </div>
+      <div className="card">
+        <div className="ct">Search &amp; Add Parts</div>
+        {db.length===0 && <div className="err-box">⚠️ No parts loaded. Go to <strong>Settings</strong> tab and connect your Google Sheet.</div>}
+        <div className="flt">
+          <select value={fProc} onChange={e=>setFProc(e.target.value)}>
+            <option value="">All Processes</option>{PROCESSES.map(p=><option key={p}>{p}</option>)}
+          </select>
+          <select value={fMat} onChange={e=>setFMat(e.target.value)}>
+            <option value="">All Materials</option>{MATERIALS.map(m=><option key={m}>{m}</option>)}
+          </select>
+          <select value={fCust} onChange={e=>setFCust(e.target.value)}>
+            <option value="">All Customers</option>{CUSTOMERS.map(c=><option key={c}>{c}</option>)}
+          </select>
+        </div>
+        <div className="sw" ref={searchRef}>
+          <svg className="si" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#555" strokeWidth="1.8">
+            <circle cx="6.5" cy="6.5" r="4.5"/><line x1="10.5" y1="10.5" x2="14" y2="14"/>
+          </svg>
+          <input value={q} onChange={e=>{setQ(e.target.value);setShowDD(true);}}
+            onFocus={()=>q&&setShowDD(true)}
+            placeholder={db.length?`Search ${db.length} parts by name, number or MTI ID...`:'Connect Google Sheet in Settings first...'}
+            autoComplete="off" disabled={db.length===0}/>
+          {showDD&&res.length>0&&<SearchDropdown results={res} onSelect={addPart}/>}
+          {showDD&&q&&res.length===0&&<div className="dd"><div className="nores">No parts found</div></div>}
+        </div>
+        <div className="plist">
+          {items.length===0
+            ?<div className="empty">No parts added yet.<br/>Search above to find parts from the database.</div>
+            :items.map((p,i)=><PartRow key={p.id} p={p} idx={i}
+                onQty={(i,v)=>setItems(prev=>prev.map((x,j)=>j===i?{...x,qty:Math.max(1,v)}:x))}
+                onRemove={i=>setItems(prev=>prev.filter((_,j)=>j!==i))}/>)}
+        </div>
+      </div>
+      {items.length>0&&<div className="sumbar">
+        <div className="ci"><div className="cl">Items</div><div className="cv">{items.length}</div></div>
+        <div className="ci"><div className="cl">Total Pieces</div><div className="cv">{items.reduce((s,p)=>s+p.qty,0)} pcs</div></div>
+        <div className="ci"><div className="cl">Est. Total Weight</div><div className="cv">{(Math.round(totalWt*1000)/1000).toFixed(3)} kg</div></div>
+      </div>}
+      <div className="acts">
+        {!isEdit&&<button className="btn" onClick={()=>{setItems([]);setOrderRef('');setRemarks('');setCustomer('');setPrepBy('');}}>Clear</button>}
+        <button className="btn bout" onClick={handlePrint}>🖨 Print / PDF</button>
+        <button className="btn bblu" onClick={handleSave}>{isEdit?'💾 Save Changes':'💾 Save Note'}</button>
+      </div>
+    </>
+  );
+}
+
+// ── History Tab ───────────────────────────────────────────────────────
+function HistoryTab({ notes, onEdit, onDuplicate, onDelete }) {
+  const [confirm, setConfirm] = useState(null);
+  if(!notes.length) return <div className="empty" style={{marginTop:'2rem'}}>No saved notes yet.<br/>Create your first demand note in the New Note tab.</div>;
+  return (
+    <div>
+      {notes.map((n,i)=>{
+        const tw=n.pts.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
+        const meta=[n.or!=='--'?`Order: ${n.or}`:null,n.cu!=='--'?n.cu:null,
+          `${n.pts.length} part(s)`,`${(Math.round(tw*1000)/1000).toFixed(3)} kg`,n.dt].filter(Boolean).join(' · ');
+        return (
+          <div key={i} className="hcard">
+            <div className="hcard-top">
+              <div className="hcard-meta">
+                <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:3}}>
+                  <span className="hcard-ref">{n.ref}</span><span className="opill">Open</span>
+                </div>
+                <div className="hcard-info">{meta}</div>
+              </div>
+              <div className="hcard-actions">
+                <button className="iBtn" onClick={()=>doPrint(n)}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Print
+                </button>
+                <button className="iBtn" onClick={()=>onEdit(i)}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                  Edit
+                </button>
+                <button className="iBtn" onClick={()=>onDuplicate(i)}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Duplicate
+                </button>
+                <button className="iBtn del" onClick={()=>setConfirm({idx:i,ref:n.ref})}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      {confirm&&<ConfirmModal title="Delete Note" danger={true}
+        message={`Are you sure you want to delete ${confirm.ref}? This cannot be undone.`}
+        onConfirm={()=>{onDelete(confirm.idx);setConfirm(null);}}
+        onCancel={()=>setConfirm(null)}/>}
+    </div>
+  );
+}
+
+// ── Settings Tab ──────────────────────────────────────────────────────
+function SettingsTab({ settings, onSave, onSync, dbSize, syncStatus }) {
+  const [url, setUrl] = useState(settings.appsScriptUrl || '');
+  const saved = !!settings.appsScriptUrl;
+
+  const statusColor = syncStatus==='ok'?'green':syncStatus==='loading'?'yellow':'red';
+  const statusText  = syncStatus==='ok'?`Connected · ${dbSize} parts loaded`
+    :syncStatus==='loading'?'Connecting...'
+    :syncStatus==='error'?'Connection failed — check URL'
+    :'Not connected';
+
+  return (
+    <div>
+      <div className="card">
+        <div className="ct">Google Sheets Connection</div>
+        <div className="sync-row">
+          <div className={`sync-dot ${syncStatus?statusColor:'red'}`}></div>
+          <span style={{fontSize:13,color:'#555'}}>{statusText}</span>
+        </div>
+        <div className="set-row">
+          <label>Apps Script Web App URL</label>
+          <input value={url} onChange={e=>setUrl(e.target.value)}
+            placeholder="https://script.google.com/macros/s/YOUR_ID/exec"/>
+          <div className="set-hint">Paste your deployed Google Apps Script URL here. See the setup guide below.</div>
+        </div>
+        <div className="acts" style={{marginTop:0}}>
+          <button className="btn bblu" onClick={()=>{onSave({appsScriptUrl:url});onSync(url);}}>
+            Save &amp; Connect
+          </button>
+          {saved&&<button className="btn bout" onClick={()=>onSync(url)}>🔄 Sync Now</button>}
+        </div>
+      </div>
+
+      <div className="card">
+        <div className="ct">How to connect your Google Sheet — step by step</div>
+        <div style={{fontSize:13,lineHeight:1.8,color:'#444'}}>
+
+          <p style={{marginBottom:12}}><strong>Step 1 — Open your Google Sheet</strong><br/>
+          Go to your Costing App Google Sheet. Make sure it has the sheets named <code style={{background:'#f4f5f7',padding:'1px 5px',borderRadius:4}}>Parts</code>, <code style={{background:'#f4f5f7',padding:'1px 5px',borderRadius:4}}>Materials</code>, and <code style={{background:'#f4f5f7',padding:'1px 5px',borderRadius:4}}>Customers</code>.</p>
+
+          <p style={{marginBottom:12}}><strong>Step 2 — Open Apps Script</strong><br/>
+          In the sheet menu click <strong>Extensions → Apps Script</strong>. A new tab opens with a code editor.</p>
+
+          <p style={{marginBottom:12}}><strong>Step 3 — Paste this code</strong><br/>
+          Delete everything in the editor and paste the code below:</p>
+
+          <pre style={{background:'#f4f5f7',padding:'1rem',borderRadius:8,fontSize:11,lineHeight:1.6,overflowX:'auto',marginBottom:12,whiteSpace:'pre-wrap'}}>{`function doGet(e) {
+  var action = e && e.parameter && e.parameter.action;
+  if (action === 'getParts') return getParts();
+  return getParts(); // default
+}
+
+function getParts() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var partsSheet = ss.getSheetByName('Parts');
+  var matSheet   = ss.getSheetByName('Materials');
+  var custSheet  = ss.getSheetByName('Customers');
+
+  // Build lookup maps
+  var matData = matSheet.getDataRange().getValues();
+  var matMap  = {}, denMap = {};
+  for (var i = 1; i < matData.length; i++) {
+    matMap[matData[i][0]]  = matData[i][1]; // ID → Name
+    denMap[matData[i][0]]  = matData[i][4]; // ID → Density
+  }
+  var custData = custSheet.getDataRange().getValues();
+  var custMap  = {};
+  for (var i = 1; i < custData.length; i++) {
+    custMap[custData[i][0]] = custData[i][1]; // ID → Name
+  }
+
+  // Read parts
+  var data    = partsSheet.getDataRange().getValues();
+  var headers = data[0];
+  var results = [];
+
+  function col(row, name) {
+    var idx = headers.indexOf(name);
+    return idx >= 0 ? row[idx] : null;
+  }
+
+  for (var i = 1; i < data.length; i++) {
+    var row   = data[i];
+    var matId = col(row, 'MaterialID (Ref)');
+    var custId= col(row, 'Customer');
+    var id    = col(row, 'PartID');
+    if (!id) continue;
+
+    results.push({
+      id:   String(id),
+      pn:   String(col(row,'PartNumber') || ''),
+      name: String(col(row,'PartName')   || ''),
+      mat:  String(matMap[matId]         || ''),
+      proc: String(col(row,'Process')    || ''),
+      cust: String(custMap[custId]       || ''),
+      den:  parseFloat(denMap[matId])    || 7.85,
+      bD:   parseFloat(col(row,'BlankDiameter')) || null,
+      bL:   parseFloat(col(row,'BlankLength'))   || null,
+      bW:   parseFloat(col(row,'BlankWidth'))    || null,
+      bH:   parseFloat(col(row,'BlankHeight'))   || null
+    });
+  }
+
+  var output = ContentService
+    .createTextOutput(JSON.stringify(results))
+    .setMimeType(ContentService.MimeType.JSON);
+  return output;
+}`}</pre>
+
+          <p style={{marginBottom:12}}><strong>Step 4 — Deploy as Web App</strong><br/>
+          Click <strong>Deploy → New deployment</strong>. Set type to <strong>Web app</strong>. Set <em>Execute as</em> to <strong>Me</strong>. Set <em>Who has access</em> to <strong>Anyone</strong>. Click Deploy. Copy the Web App URL.</p>
+
+          <p style={{marginBottom:12}}><strong>Step 5 — Paste URL above</strong><br/>
+          Paste the URL into the field above and click <strong>Save &amp; Connect</strong>. The app will fetch all your parts live.</p>
+
+          <p style={{background:'#fff8e6',border:'1px solid #f5e0a0',padding:'10px 12px',borderRadius:8,fontSize:12,color:'#7a4f00'}}>
+            ⚠️ <strong>Important:</strong> Every time you edit the Apps Script code you must create a <strong>new deployment</strong> — the old URL only reflects the old version. For data changes in the sheet (adding/editing parts), no redeployment needed — just click <em>Sync Now</em> in the app.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── App root ──────────────────────────────────────────────────────────
+function App() {
+  const stored   = loadStore();
+  const settings = loadSettings();
+
+  const [tab, setTab]           = useState(0);
+  const [db, setDb]             = useState([]);
+  const [syncStatus, setSyncStatus] = useState(settings.appsScriptUrl ? 'loading' : null);
+  const [notes, setNotes]       = useState(stored.notes);
+  const [counter, setCounter]   = useState(stored.counter);
+  const [editing, setEditing]   = useState(null);
+  const [editIdx, setEditIdx]   = useState(null);
+  const [toast, setToast]       = useState(null);
+  const [showPWA, setShowPWA]   = useState(false);
+  const [cfg, setCfg]           = useState(settings);
+  const toastRef                = useRef(null);
+  const deferredPrompt          = useRef(null);
+
+  // Auto-sync on load if URL saved
+  useEffect(()=>{
+    if(settings.appsScriptUrl) doSync(settings.appsScriptUrl);
+    window.addEventListener('beforeinstallprompt', e=>{
+      e.preventDefault(); deferredPrompt.current=e; setShowPWA(true);
+    });
+    window.addEventListener('appinstalled',()=>setShowPWA(false));
+  },[]);
+
+  async function doSync(url) {
+    if(!url){setSyncStatus('error');return;}
+    setSyncStatus('loading');
+    try {
+      const parts = await fetchPartsFromSheet(url);
+      setDb(parts);
+      setSyncStatus('ok');
+      showToast(`Synced — ${parts.length} parts loaded`);
+    } catch(e) {
+      setSyncStatus('error');
+      showToast('Sync failed: '+e.message);
+    }
+  }
+
+  function handleSaveSettings(s) {
+    const newCfg = {...cfg,...s};
+    setCfg(newCfg);
+    saveSettings(newCfg);
+  }
+
+  function showToast(msg) {
+    setToast(msg);
+    clearTimeout(toastRef.current);
+    toastRef.current = setTimeout(()=>setToast(null),2800);
+  }
+
+  function persist(newNotes, newCounter) {
+    setNotes(newNotes);setCounter(newCounter);saveStore(newCounter,newNotes);
+  }
+
+  function handleSave(note, isEdit) {
+    if(isEdit){
+      persist(notes.map((n,i)=>i===editIdx?note:n), counter);
+      setEditing(null);setEditIdx(null);
+      showToast(`${note.ref} updated`);
+    } else {
+      persist([note,...notes], counter+1);
+      showToast(`Saved ${note.ref}`);
+    }
+  }
+
+  function handleEdit(idx) {
+    setEditing(JSON.parse(JSON.stringify(notes[idx])));
+    setEditIdx(idx);setTab(0);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function handleDuplicate(idx) {
+    const copy={...JSON.parse(JSON.stringify(notes[idx])),ref:fmtRef(counter)};
+    persist([copy,...notes], counter+1);
+    showToast(`Duplicated as ${copy.ref}`);
+  }
+
+  function handleDelete(idx) {
+    const ref=notes[idx].ref;
+    persist(notes.filter((_,i)=>i!==idx), counter);
+    showToast(`${ref} deleted`);
+  }
+
+  const totalWt = notes.reduce((s,n)=>s+n.pts.reduce((ss,p)=>ss+calcMat(p,p.qty).wt,0),0);
+
+  return (
+    <div className="app noprint">
+      <div className="hdr">
+        <div>
+          <h1>MTI &mdash; Material Demand Notes</h1>
+          <p>CNC Machined Parts &middot; {db.length?`${db.length} parts loaded`:'Connect Google Sheet in Settings'}</p>
+        </div>
+        <div className="rpill">{editing?editing.ref:fmtRef(counter)}</div>
+      </div>
+
+      <div className="srow">
+        <div className="sc"><div className="sn">{db.length||'—'}</div><div className="sl">Parts in DB</div></div>
+        <div className="sc"><div className="sn">{notes.length}</div><div className="sl">Notes Saved</div></div>
+        <div className="sc"><div className="sn">{notes.reduce((s,n)=>s+n.pts.length,0)}</div><div className="sl">Total Parts</div></div>
+        <div className="sc"><div className="sn">{totalWt.toFixed(1)}</div><div className="sl">Total Wt (kg)</div></div>
+      </div>
+
+      <div className="tabs">
+        <button className={`tab ${tab===0?'on':''}`} onClick={()=>setTab(0)}>
+          {editing?'✏️ Editing':'New Note'}
+        </button>
+        <button className={`tab ${tab===1?'on':''}`} onClick={()=>setTab(1)}>
+          History{notes.length>0&&<span style={{background:'rgba(255,255,255,.25)',borderRadius:10,padding:'1px 6px',fontSize:11,marginLeft:4}}>{notes.length}</span>}
+        </button>
+        <button className={`tab ${tab===2?'on':''}`} onClick={()=>setTab(2)}>
+          ⚙️ Settings{!cfg.appsScriptUrl&&<span style={{background:'#e74c3c',borderRadius:10,padding:'1px 6px',fontSize:10,marginLeft:4,color:'#fff'}}>!</span>}
+        </button>
+      </div>
+
+      {syncStatus==='loading'&&tab!==2&&(
+        <div style={{background:'#fff',border:'1px solid #e2e5eb',borderRadius:10,padding:'1.5rem',marginBottom:'1rem',textAlign:'center'}}>
+          <div className="spinner"></div>
+          <div style={{fontSize:13,color:'#888'}}>Connecting to Google Sheet…</div>
+        </div>
+      )}
+
+      {tab===0&&<NoteForm key={editing?`edit-${editIdx}`:'new'} db={db} counter={counter}
+        initial={editing} onSave={handleSave} onCancelEdit={()=>{setEditing(null);setEditIdx(null);}} showToast={showToast}/>}
+      {tab===1&&<HistoryTab notes={notes} onEdit={handleEdit} onDuplicate={handleDuplicate} onDelete={handleDelete}/>}
+      {tab===2&&<SettingsTab settings={cfg} onSave={handleSaveSettings} onSync={doSync}
+        dbSize={db.length} syncStatus={syncStatus}/>}
+
+      {toast&&<Toast msg={toast}/>}
+
+      {showPWA&&(
+        <div className="pwa-bar noprint">
+          <div><p>Install MTI Demand App</p><small>Works offline · Home screen icon</small></div>
+          <div style={{display:'flex',gap:8}}>
+            <button className="btn" style={{padding:'7px 14px',fontSize:12}} onClick={()=>setShowPWA(false)}>Later</button>
+            <button className="btn bblu" style={{padding:'7px 14px',fontSize:12}} onClick={()=>{
+              if(deferredPrompt.current){deferredPrompt.current.prompt();deferredPrompt.current.userChoice.then(()=>{deferredPrompt.current=null;setShowPWA(false);});}
+            }}>Install</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+
+<script>
+const manifest={name:"MTI Material Demand Notes",short_name:"MTI Demand",start_url:".",display:"standalone",background_color:"#f0f2f6",theme_color:"#1a3a6e",orientation:"portrait-primary",icons:[{src:"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='24' fill='%231a3a6e'/><text x='50%' y='58%' font-family='Arial' font-weight='800' font-size='80' fill='white' text-anchor='middle' dominant-baseline='middle'>MTI</text></svg>`),sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"},{src:"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='64' fill='%231a3a6e'/><text x='50%' y='58%' font-family='Arial' font-weight='800' font-size='200' fill='white' text-anchor='middle' dominant-baseline='middle'>MTI</text></svg>`),sizes:"512x512",type:"image/svg+xml",purpose:"any maskable"}]};
+const b=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+document.getElementById('pwa-manifest').href=URL.createObjectURL(b);
+if('serviceWorker' in navigator){
+  const sw=`const C='mti-v2';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request))));`;
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'})),{scope:'./'});
+}
+</script>
+</body>
+</html>
