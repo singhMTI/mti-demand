@@ -30,9 +30,6 @@ body{font-family:system-ui,sans-serif;background:#f0f2f6;color:#1a1a2e;min-heigh
 label{display:block;font-size:11px;color:#999;margin-bottom:3px;font-weight:500}
 input,select,textarea{width:100%;padding:8px 10px;font-size:13px;border:1px solid #dde0e8;border-radius:7px;background:#fff;color:#1a1a2e;outline:none}
 input:focus,select:focus,textarea:focus{border-color:#1a3a6e;box-shadow:0 0 0 3px rgba(26,58,110,.07)}
-input[type="date"]{color:#1a1a2e}
-.req-date input{border-color:#e67e22;background:#fffbf5}
-.req-date label{color:#c0621a;font-weight:600}
 .sw{position:relative;margin-bottom:8px}
 .sw input{padding-left:36px;font-size:14px;border:1.5px solid #1a3a6e}
 .si{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.4;pointer-events:none}
@@ -67,8 +64,6 @@ input[type="date"]{color:#1a1a2e}
 .bblu{background:#1a3a6e;color:#fff;border-color:#1a3a6e}.bblu:hover{background:#152e58}
 .bout{border-color:#1a3a6e;color:#1a3a6e}.bout:hover{background:#f0f4ff}
 .bred{border-color:#e74c3c;color:#e74c3c}.bred:hover{background:#fef0ef}
-.bgrn{border-color:#27ae60;color:#27ae60;background:#f0fff4}.bgrn:hover{background:#e0f8ec}
-/* History cards */
 .hcard{background:#fff;border:1px solid #e2e5eb;border-radius:10px;margin-bottom:10px;overflow:hidden;transition:box-shadow .15s}
 .hcard:hover{box-shadow:0 2px 12px rgba(26,58,110,.1)}
 .hcard.fully-received{border-color:#a8e6c0;background:#f8fff9}
@@ -81,62 +76,69 @@ input[type="date"]{color:#1a1a2e}
 .iBtn{padding:6px 12px;border-radius:7px;font-size:12px;cursor:pointer;border:1px solid #e2e5eb;background:#f8f9fb;color:#555;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap}
 .iBtn:hover{background:#f0f4ff;border-color:#1a3a6e;color:#1a3a6e}
 .iBtn.del:hover{background:#fef0ef;border-color:#e74c3c;color:#e74c3c}
-/* Status pills */
 .spill{font-size:10px;padding:3px 10px;border-radius:20px;font-weight:700}
 .spill-open{background:#d6e8ff;color:#1a3a6e}
 .spill-partial{background:#fff3cd;color:#856404}
 .spill-done{background:#d6f5e3;color:#1a6e3a}
-/* Requirement date badge in history */
 .reqdate-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600;margin-left:6px}
 .reqdate-badge.urgent{background:#fff0f0;color:#c0392b;border:1px solid #fcc}
 .reqdate-badge.soon{background:#fff8e6;color:#b7770d;border:1px solid #f5e0a0}
 .reqdate-badge.ok{background:#f0fff4;color:#1a6e3a;border:1px solid #a8e6c0}
-/* Detail panel */
 .detail-panel{border-top:1px solid #e8eaf0}
-.detail-header{padding:10px 14px;background:#f8f9fc;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eaf0}
+.detail-header{padding:10px 14px;background:#f8f9fc;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8eaf0;flex-wrap:wrap;gap:8px}
 .detail-header h4{font-size:13px;font-weight:600;color:#1a3a6e}
-.detail-progress{font-size:12px;color:#888}
 .progress-bar-wrap{height:4px;background:#e8eaf0;border-radius:2px;margin:0 14px 10px}
-.progress-bar{height:4px;border-radius:2px;background:#27ae60;transition:width .4s}
-/* Line item rows in detail view */
+.progress-bar{height:4px;border-radius:2px;transition:width .4s}
 .line-row{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-bottom:1px solid #f2f4f8;transition:background .1s}
 .line-row:last-child{border-bottom:none}
 .line-row.received{background:#f8fff9}
-.line-row.received .line-name{color:#888;text-decoration:line-through;text-decoration-color:#a8e6c0}
 .line-check{width:22px;height:22px;border-radius:6px;border:2px solid #d0d5e0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .15s}
 .line-check.checked{background:#27ae60;border-color:#27ae60}
 .line-check svg{display:none}
 .line-check.checked svg{display:block}
 .line-info{flex:1;min-width:0}
 .line-name{font-size:13px;font-weight:600;color:#1a1a2e}
+.line-row.received .line-name{color:#888;text-decoration:line-through;text-decoration-color:#a8e6c0}
 .line-meta{font-size:11px;color:#888;margin-top:2px}
 .line-calc{font-size:12px;font-weight:600;color:#1a3a6e;margin-top:3px;background:#eef3ff;display:inline-block;padding:2px 8px;border-radius:4px}
 .line-recv-info{font-size:11px;color:#27ae60;margin-top:3px;font-style:italic}
-/* Overlay / Modal */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:center;justify-content:center;padding:1rem}
 .modal{background:#fff;border-radius:14px;padding:1.5rem;max-width:420px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.2)}
 .modal h3{font-size:16px;font-weight:700;margin-bottom:8px}
 .modal p{font-size:13px;color:#666;margin-bottom:1.2rem;line-height:1.5}
 .modal-acts{display:flex;gap:8px;justify-content:flex-end}
 .edit-banner{background:#fff8e6;border:1.5px solid #f5c842;border-radius:10px;padding:10px 14px;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#7a4f00;font-weight:500}
-/* Loading */
 .spinner{width:36px;height:36px;border:3px solid #e2e5eb;border-top-color:#1a3a6e;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 1rem}
 @keyframes spin{to{transform:rotate(360deg)}}
 .err-box{background:#fff5f5;border:1px solid #fcc;border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;font-size:13px;color:#a32d2d}
-/* Settings */
-.set-row{margin-bottom:1rem}
-.set-row label{font-size:12px;color:#555;margin-bottom:4px;font-weight:600}
-.set-hint{font-size:11px;color:#aaa;margin-top:4px;line-height:1.5}
-.sync-row{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
-.sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.sync-dot.green{background:#27ae60}.sync-dot.red{background:#e74c3c}
-.sync-dot.yellow{background:#f39c12;animation:pulse 1.5s infinite}
+.ok-box{background:#f0fff4;border:1px solid #a8e6c0;border-radius:10px;padding:10px 14px;margin-bottom:1rem;font-size:13px;color:#1a6e3a;display:flex;align-items:center;gap:8px}
+/* Firebase status bar */
+.fb-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:8px;margin-bottom:1rem;font-size:12px;font-weight:500}
+.fb-bar.connected{background:#f0fff4;color:#1a6e3a;border:1px solid #a8e6c0}
+.fb-bar.connecting{background:#fff8e6;color:#b7770d;border:1px solid #f5e0a0}
+.fb-bar.disconnected{background:#fff5f5;color:#a32d2d;border:1px solid #fcc}
+.fb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.fb-dot.green{background:#27ae60}
+.fb-dot.yellow{background:#f39c12;animation:pulse 1.5s infinite}
+.fb-dot.red{background:#e74c3c}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.set-row{margin-bottom:1rem}
+.set-row label{font-size:12px;color:#555;margin-bottom:4px;font-weight:600;display:block}
+.set-hint{font-size:11px;color:#aaa;margin-top:4px;line-height:1.5}
+.set-step{background:#f8f9fb;border:1px solid #e2e5eb;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.set-step-num{display:inline-flex;width:22px;height:22px;background:#1a3a6e;color:#fff;border-radius:50%;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-right:8px;flex-shrink:0;vertical-align:middle}
 .sumbar{background:#eef3ff;border:1px solid #dce6f8;border-radius:9px;padding:10px 14px;margin-bottom:1rem;display:flex;gap:20px;flex-wrap:wrap}
 .toast-wrap{position:fixed;bottom:24px;right:24px;z-index:9999;pointer-events:none}
 .toast{background:#1a3a6e;color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 16px rgba(26,58,110,.3);animation:slideUp .3s ease}
 @keyframes slideUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .pwa-bar{position:fixed;bottom:0;left:0;right:0;background:#1a3a6e;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;z-index:8888;box-shadow:0 -2px 16px rgba(0,0,0,.2)}
+/* config modal */
+.cfg-modal{background:#fff;border-radius:14px;padding:1.5rem;max-width:560px;width:100%;box-shadow:0 8px 40px rgba(0,0,0,.2);max-height:90vh;overflow-y:auto}
+.cfg-modal h3{font-size:16px;font-weight:700;margin-bottom:4px}
+.cfg-modal .sub{font-size:13px;color:#888;margin-bottom:1.2rem}
+.cfg-field{margin-bottom:10px}
+.cfg-field label{font-size:11px;color:#888;font-weight:600;display:block;margin-bottom:3px}
+.cfg-field input{font-size:12px;font-family:monospace}
 @media print{.noprint{display:none!important}body{background:#fff}.printonly{display:block!important}}
 .printonly{display:none}
 @media(max-width:600px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.srow{grid-template-columns:1fr 1fr}.hcard-actions{width:100%}}
@@ -145,85 +147,163 @@ input[type="date"]{color:#1a1a2e}
 <body>
 <div id="root"></div>
 <div id="printarea" class="printonly"></div>
+
+<!-- Firebase SDK -->
+<script type="module">
+import { initializeApp }       from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, collection, onSnapshot, addDoc, setDoc, deleteDoc, doc, query, orderBy }
+  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+// ── Firebase config — PASTE YOUR CONFIG HERE ─────────────────────────
+// Get this from: Firebase Console → Project Settings → Your apps → SDK setup
+// This is safe to store here — security is handled by Firestore Rules
+const HARDCODED_CONFIG = {
+  apiKey:            "AIzaSyBmoL0gCQmpW5dapSbhWKRjafOoWXxZYlg",
+  authDomain:        "mti-demand.firebaseapp.com",
+  projectId:         "mti-demand",
+  storageBucket:     "mti-demand.firebasestorage.app",
+  messagingSenderId: "502536785549",
+  appId:             "1:502536785549:web:aec970d9952fb348c51cc4",
+  measurementId:     "G-ED0BGG1M6X"
+};
+// ─────────────────────────────────────────────────────────────────────
+
+const FBCFG_KEY = 'mti_fb_config';
+
+function getFirebaseConfig() {
+  // Use hardcoded config if filled in, otherwise fall back to localStorage
+  if (HARDCODED_CONFIG.apiKey && !HARDCODED_CONFIG.apiKey.startsWith('PASTE_')) {
+    return HARDCODED_CONFIG;
+  }
+  try { return JSON.parse(localStorage.getItem(FBCFG_KEY) || 'null'); }
+  catch { return null; }
+}
+
+let db = null;
+let unsubscribe = null;
+
+window.__firebaseReady = false;
+window.__firebaseError = null;
+window.__onNotesUpdate = null;  // React will attach its callback here
+window.__fbConnected   = false;
+
+window.__initFirebase = function(cfg) {
+  try {
+    if(unsubscribe) unsubscribe();
+    const app  = initializeApp(cfg, 'mti-app-' + Date.now());
+    db         = getFirestore(app);
+    window.__db = db;
+    // Start real-time listener on notes collection
+    const q = query(collection(db, 'demand_notes'), orderBy('createdAt','desc'));
+    unsubscribe = onSnapshot(q,
+      snap => {
+        const notes = snap.docs.map(d => ({_id: d.id, ...d.data()}));
+        window.__fbConnected = true;
+        if(window.__onNotesUpdate) window.__onNotesUpdate(notes, null);
+      },
+      err => {
+        window.__fbConnected = false;
+        if(window.__onNotesUpdate) window.__onNotesUpdate(null, err.message);
+      }
+    );
+    localStorage.setItem(FBCFG_KEY, JSON.stringify(cfg));
+    return true;
+  } catch(e) {
+    window.__fbConnected = false;
+    if(window.__onNotesUpdate) window.__onNotesUpdate(null, e.message);
+    return false;
+  }
+};
+
+window.__saveNote = async function(note) {
+  if(!db) throw new Error('Firebase not connected');
+  if(note._id) {
+    const {_id,...data} = note;
+    await setDoc(doc(db,'demand_notes',_id), data);
+  } else {
+    await addDoc(collection(db,'demand_notes'), note);
+  }
+};
+
+window.__deleteNote = async function(id) {
+  if(!db) throw new Error('Firebase not connected');
+  await deleteDoc(doc(db,'demand_notes',id));
+};
+
+// Auto-init if config already saved
+const savedCfg = getFirebaseConfig();
+if(savedCfg) {
+  setTimeout(() => window.__initFirebase(savedCfg), 100);
+}
+</script>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
 
-const CUSTOMERS = ['ATPS','BM Cougartron','Cure Bionics','GST Group','MPO BV','MTA BV','Xanadu'];
-const PROCESSES = ['Turning','Milling','Turn-Mill','Turning , Milling'];
-const MATERIALS = ['Aluminum 6063/6082','Aluminum 7075','Brass','Bronze DIN 2.1090','Copper',
+const CUSTOMERS   = ['ATPS','BM Cougartron','Cure Bionics','GST Group','MPO BV','MTA BV','Xanadu'];
+const PROCESSES   = ['Turning','Milling','Turn-Mill','Turning , Milling'];
+const MATERIALS   = ['Aluminum 6063/6082','Aluminum 7075','Brass','Bronze DIN 2.1090','Copper',
   'Delrin/POM C','Mild Steel','Nylon 6/PA','PEEK','PTFE plastic','Stainless Steel 304',
   'Stainless Steel 316','Stainless steel 410','Titanium Grade 5 Round Bar'];
-const STORE_KEY    = 'mti_v11';
-const SETTINGS_KEY = 'mti_settings_v1';
+const SETTINGS_KEY = 'mti_settings_v2';
+const FBCFG_KEY    = 'mti_fb_config';
+const COUNTER_KEY  = 'mti_counter_v2';
 
 // ── helpers ───────────────────────────────────────────────────────────
-function calcMat(p, qty) {
-  const bL=p.bL||0, tL=Math.round(bL*qty*10)/10, den=p.den||7.85;
-  let wt=0, sd='';
-  if(p.bD){wt=Math.round((Math.PI/4)*Math.pow(p.bD/10,2)*(tL/10)*den/1000*1000)/1000; sd=`\u00D8${p.bD}mm Round Bar`;}
-  else if(p.bW&&p.bH){wt=Math.round((tL/10)*(p.bW/10)*(p.bH/10)*den/1000*1000)/1000; sd=`${p.bW}\u00D7${p.bH}mm Flat Bar`;}
-  return {tL,wt,sd};
+function calcMat(p,qty){
+  const bL=p.bL||0,tL=Math.round(bL*qty*10)/10,den=p.den||7.85;
+  let wt=0,sd='';
+  if(p.bD){wt=Math.round((Math.PI/4)*Math.pow(p.bD/10,2)*(tL/10)*den/1000*1000)/1000;sd=`\u00D8${p.bD}mm Round Bar`;}
+  else if(p.bW&&p.bH){wt=Math.round((tL/10)*(p.bW/10)*(p.bH/10)*den/1000*1000)/1000;sd=`${p.bW}\u00D7${p.bH}mm Flat Bar`;}
+  return{tL,wt,sd};
 }
-function bc(p){if(!p)return 'bt';if(p.includes('Turn-Mill')||p.includes('Turn , Mill'))return 'btm';if(p.includes('Mill'))return 'bm';return 'bt';}
-function fmtRef(n){return 'MDN-'+String(n).padStart(4,'0');}
-function loadStore(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return{counter:d.c||1,notes:d.n||[]};}catch{return{counter:1,notes:[]};}}
-function saveStore(c,n){try{localStorage.setItem(STORE_KEY,JSON.stringify({c,n}));}catch{}}
+function bc(p){if(!p)return'bt';if(p.includes('Turn-Mill')||p.includes('Turn , Mill'))return'btm';if(p.includes('Mill'))return'bm';return'bt';}
+function fmtRef(n){return'MDN-'+String(n).padStart(4,'0');}
+function loadCounter(){try{return parseInt(localStorage.getItem(COUNTER_KEY)||'1');}catch{return 1;}}
+function saveCounter(n){try{localStorage.setItem(COUNTER_KEY,String(n));}catch{}}
 function loadSettings(){try{return JSON.parse(localStorage.getItem(SETTINGS_KEY)||'{}');}catch{return{};}}
 function saveSettings(s){try{localStorage.setItem(SETTINGS_KEY,JSON.stringify(s));}catch{}}
+function loadFbConfig(){try{return JSON.parse(localStorage.getItem(FBCFG_KEY)||'null');}catch{return null;}}
 
-// Requirement date urgency
-function reqDateStatus(dateStr) {
-  if(!dateStr) return null;
-  const today = new Date(); today.setHours(0,0,0,0);
-  const req = new Date(dateStr);
-  const diff = Math.floor((req-today)/(1000*60*60*24));
-  if(diff < 0)  return {cls:'urgent', label:'Overdue', diff};
-  if(diff === 0) return {cls:'urgent', label:'Due today', diff};
-  if(diff <= 3)  return {cls:'urgent', label:`${diff}d left`, diff};
-  if(diff <= 7)  return {cls:'soon',   label:`${diff}d left`, diff};
-  return {cls:'ok', label:`${diff}d left`, diff};
+function reqDateStatus(ds){
+  if(!ds) return null;
+  const today=new Date();today.setHours(0,0,0,0);
+  const req=new Date(ds);
+  const diff=Math.floor((req-today)/(1000*60*60*24));
+  if(diff<0)  return{cls:'urgent',label:'Overdue',diff};
+  if(diff===0)return{cls:'urgent',label:'Due today',diff};
+  if(diff<=3) return{cls:'urgent',label:`${diff}d left`,diff};
+  if(diff<=7) return{cls:'soon',  label:`${diff}d left`,diff};
+  return{cls:'ok',label:`${diff}d left`,diff};
+}
+function noteReceivedStatus(n){
+  if(!n.pts||!n.pts.length) return'open';
+  const recv=n.pts.filter(p=>p.received).length;
+  if(recv===0)return'open';if(recv===n.pts.length)return'done';return'partial';
 }
 
-// Note received status
-function noteReceivedStatus(note) {
-  if(!note.pts||!note.pts.length) return 'open';
-  const total = note.pts.length;
-  const recv  = note.pts.filter(p=>p.received).length;
-  if(recv===0)     return 'open';
-  if(recv===total) return 'done';
-  return 'partial';
-}
-
-async function fetchPartsFromSheet(url) {
-  const res = await fetch(url+(url.includes('?')?'&':'?')+'action=getParts&t='+Date.now());
+async function fetchPartsFromSheet(url){
+  const res=await fetch(url+(url.includes('?')?'&':'?')+'action=getParts&t='+Date.now());
   if(!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  if(!Array.isArray(json)) throw new Error('Expected array from Apps Script');
+  const json=await res.json();
+  if(!Array.isArray(json)) throw new Error('Expected array');
   return json.map(r=>({
-    id:  String(r.PartID   ||r.id  ||''),
-    pn:  String(r.PartNumber||r.pn ||''),
-    name:String(r.PartName  ||r.name||''),
-    mat: String(r.Material  ||r.mat ||''),
-    proc:String(r.Process   ||r.proc||''),
-    cust:String(r.Customer  ||r.cust||''),
-    den: parseFloat(r.Density||r.den)||7.85,
-    bD:  parseFloat(r.BlankDiameter||r.bD)||null,
-    bL:  parseFloat(r.BlankLength  ||r.bL)||null,
-    bW:  parseFloat(r.BlankWidth   ||r.bW)||null,
-    bH:  parseFloat(r.BlankHeight  ||r.bH)||null,
+    id:String(r.PartID||r.id||''),pn:String(r.PartNumber||r.pn||''),name:String(r.PartName||r.name||''),
+    mat:String(r.Material||r.mat||''),proc:String(r.Process||r.proc||''),cust:String(r.Customer||r.cust||''),
+    den:parseFloat(r.Density||r.den)||7.85,bD:parseFloat(r.BlankDiameter||r.bD)||null,
+    bL:parseFloat(r.BlankLength||r.bL)||null,bW:parseFloat(r.BlankWidth||r.bW)||null,
+    bH:parseFloat(r.BlankHeight||r.bH)||null,
   })).filter(r=>r.id&&r.name);
 }
 
-function buildPrintHTML(note) {
-  const rows = note.pts.map(p=>{
+function buildPrintHTML(note){
+  const rows=note.pts.map(p=>{
     const c=calcMat(p,p.qty);
-    const recvCell = p.received
-      ? `<td style="padding:7px 8px;color:#27ae60;font-weight:600">✓ Received${p.receivedDate?' '+p.receivedDate:''}</td>`
-      : `<td style="padding:7px 8px;color:#aaa">Pending</td>`;
-    return `<tr style="border-bottom:1px solid #eee${p.received?';background:#f8fff9':''}">
+    return`<tr style="border-bottom:1px solid #eee${p.received?';background:#f8fff9':''}">
       <td style="padding:7px 8px">${p.id}</td><td style="padding:7px 8px">${p.pn}</td>
       <td style="padding:7px 8px"><strong>${p.name}</strong></td>
       <td style="padding:7px 8px">${p.mat}</td><td style="padding:7px 8px">${p.proc}</td>
@@ -231,13 +311,13 @@ function buildPrintHTML(note) {
       <td style="padding:7px 8px">${c.sd||'--'}</td>
       <td style="padding:7px 8px;text-align:right">${c.tL?c.tL+' mm':'--'}</td>
       <td style="padding:7px 8px;text-align:right">${c.wt?c.wt+' kg':'--'}</td>
-      ${recvCell}
+      <td style="padding:7px 8px;color:${p.received?'#27ae60':'#aaa'};font-weight:${p.received?600:400}">${p.received?'✓ Received '+(p.receivedDate||''):'Pending'}</td>
     </tr>`;
   }).join('');
   const tq=note.pts.reduce((s,p)=>s+p.qty,0);
   const tw=note.pts.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
-  const recvCount=note.pts.filter(p=>p.received).length;
-  return `<div style="font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:28px;font-size:12px">
+  const recv=note.pts.filter(p=>p.received).length;
+  return`<div style="font-family:Arial,sans-serif;max-width:900px;margin:0 auto;padding:28px;font-size:12px">
     <div style="display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:3px solid #1a3a6e;margin-bottom:16px">
       <div><div style="font-size:24px;font-weight:800;color:#1a3a6e">MTI</div><div style="font-size:10px;color:#aaa;margin-top:2px">CNC Machined Parts</div></div>
       <div style="text-align:right"><div style="font-size:20px;font-weight:800;color:#1a3a6e">${note.ref}</div>
@@ -257,14 +337,14 @@ function buildPrintHTML(note) {
         <th style="padding:8px;text-align:left">Part Name</th><th style="padding:8px;text-align:left">Material</th>
         <th style="padding:8px;text-align:left">Process</th><th style="padding:8px;text-align:center">Qty</th>
         <th style="padding:8px;text-align:left">Stock Type</th><th style="padding:8px;text-align:right">Length Reqd.</th>
-        <th style="padding:8px;text-align:right">Est. Weight</th><th style="padding:8px;text-align:left">Status</th>
+        <th style="padding:8px;text-align:right">Est. Weight</th><th style="padding:8px;text-align:left">Receipt</th>
       </tr></thead>
       <tbody>${rows}</tbody>
       <tfoot><tr style="background:#eef3ff;font-weight:700">
         <td colspan="5" style="padding:8px;text-align:right;color:#1a3a6e">TOTAL</td>
         <td style="padding:8px;text-align:center">${tq} pcs</td><td></td><td></td>
         <td style="padding:8px;text-align:right;color:#1a3a6e">${(Math.round(tw*1000)/1000).toFixed(3)} kg</td>
-        <td style="padding:8px;color:${recvCount===note.pts.length?'#27ae60':'#888'}">${recvCount}/${note.pts.length} received</td>
+        <td style="padding:8px;color:${recv===note.pts.length?'#27ae60':'#888'}">${recv}/${note.pts.length} received</td>
       </tr></tfoot>
     </table>
     <div style="margin-top:36px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;font-size:11px">
@@ -280,11 +360,72 @@ function buildPrintHTML(note) {
 
 function doPrint(note){document.getElementById('printarea').innerHTML=buildPrintHTML(note);window.print();}
 
-// ── Sub-components ────────────────────────────────────────────────────
-function Toast({msg}){return <div className="toast-wrap"><div className="toast">{msg}</div></div>;}
+// ── Firebase Config Modal ─────────────────────────────────────────────
+function FirebaseConfigModal({onSave,onClose,existingCfg}){
+  const blank={apiKey:'',authDomain:'',projectId:'',storageBucket:'',messagingSenderId:'',appId:''};
+  const [cfg,setCfg]=useState(existingCfg||blank);
+  const [pasteMode,setPasteMode]=useState(false);
+  const [pasteText,setPasteText]=useState('');
 
+  function parseAndApply(){
+    // Try to extract config from pasted firebaseConfig block
+    try{
+      const match=pasteText.match(/\{[^{}]+\}/s);
+      if(!match) throw new Error('No config object found');
+      // Extract key: "value" pairs
+      const obj={};
+      const re=/(\w+)\s*:\s*["']([^"']+)["']/g;
+      let m;
+      while((m=re.exec(match[0]))!==null) obj[m[1]]=m[2];
+      if(!obj.projectId) throw new Error('projectId not found');
+      setCfg({...blank,...obj});
+      setPasteMode(false);
+    }catch(e){alert('Could not parse config: '+e.message);}
+  }
+
+  const allFilled=cfg.apiKey&&cfg.projectId&&cfg.appId;
+  return<div className="overlay" onClick={onClose}>
+    <div className="cfg-modal" onClick={e=>e.stopPropagation()}>
+      <h3>🔥 Connect Firebase</h3>
+      <p className="sub">Paste your Firebase project config to enable cloud sync across all devices.</p>
+      {pasteMode?<>
+        <div className="cfg-field">
+          <label>Paste your entire firebaseConfig block here:</label>
+          <textarea rows={8} style={{fontFamily:'monospace',fontSize:12,resize:'vertical'}}
+            value={pasteText} onChange={e=>setPasteText(e.target.value)}
+            placeholder={`const firebaseConfig = {\n  apiKey: "AIzaSy...",\n  authDomain: "...",\n  projectId: "...",\n  storageBucket: "...",\n  messagingSenderId: "...",\n  appId: "..."\n};`}/>
+        </div>
+        <div style={{display:'flex',gap:8,marginBottom:12}}>
+          <button className="btn bblu" onClick={parseAndApply}>Parse Config</button>
+          <button className="btn" onClick={()=>setPasteMode(false)}>Enter manually</button>
+        </div>
+      </>:<>
+        <div style={{marginBottom:10}}>
+          <button className="btn bout" style={{fontSize:12,padding:'7px 14px'}} onClick={()=>setPasteMode(true)}>
+            📋 Paste entire config block (easier)
+          </button>
+        </div>
+        {Object.keys(blank).map(k=><div key={k} className="cfg-field">
+          <label>{k}</label>
+          <input value={cfg[k]||''} onChange={e=>setCfg(prev=>({...prev,[k]:e.target.value}))}
+            placeholder={k==='apiKey'?'AIzaSy...':k==='projectId'?'my-project-id':''}/>
+        </div>)}
+      </>}
+      <div className="modal-acts">
+        <button className="btn" onClick={onClose}>Cancel</button>
+        <button className="btn bblu" disabled={!allFilled} onClick={()=>onSave(cfg)}
+          style={{opacity:allFilled?1:.5,cursor:allFilled?'pointer':'not-allowed'}}>
+          Save &amp; Connect
+        </button>
+      </div>
+    </div>
+  </div>;
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────
+function Toast({msg}){return<div className="toast-wrap"><div className="toast">{msg}</div></div>;}
 function ConfirmModal({title,message,onConfirm,onCancel,danger}){
-  return <div className="overlay" onClick={onCancel}>
+  return<div className="overlay" onClick={onCancel}>
     <div className="modal" onClick={e=>e.stopPropagation()}>
       <h3>{title}</h3><p>{message}</p>
       <div className="modal-acts">
@@ -296,9 +437,8 @@ function ConfirmModal({title,message,onConfirm,onCancel,danger}){
 }
 
 function CalcBar({p}){
-  const c=calcMat(p,p.qty);
-  if(!c.tL) return null;
-  return <div className="pcalc">
+  const c=calcMat(p,p.qty);if(!c.tL)return null;
+  return<div className="pcalc">
     <div className="ci"><div className="cl">Stock Type</div><div className="cv">{c.sd}</div></div>
     <div className="ci"><div className="cl">Total Length</div>
       <div className="cv">{c.tL}mm <span style={{fontSize:11,color:'#7a9acc',fontWeight:400}}>({p.bL}mm × {p.qty} pcs)</span></div></div>
@@ -309,15 +449,12 @@ function CalcBar({p}){
 
 function PartRow({p,idx,onQty,onRemove}){
   const dl=p.bD?`\u00D8${p.bD}mm Round Bar`:(p.bW&&p.bH?`${p.bW}\u00D7${p.bH}mm Flat Bar`:'');
-  return <div className="prow">
+  return<div className="prow">
     <div className="ptop">
       <div>
-        <div className="pname">
-          <span className={`badge ${bc(p.proc)}`}>{p.proc}</span>
-          {p.name}
+        <div className="pname"><span className={`badge ${bc(p.proc)}`}>{p.proc}</span>{p.name}
           <span style={{fontSize:11,color:'#bbb',marginLeft:4}}>{p.id}</span>
-          {dl&&<span className="dpill">{dl}</span>}
-        </div>
+          {dl&&<span className="dpill">{dl}</span>}</div>
         <div className="pmeta">{p.pn}{p.mat?` · ${p.mat}`:''}{p.bL?` · Blank: ${p.bL}mm`:''}</div>
       </div>
       <input className="qi" type="number" min="1" value={p.qty} onChange={e=>onQty(idx,parseInt(e.target.value)||1)}/>
@@ -328,12 +465,11 @@ function PartRow({p,idx,onQty,onRemove}){
 }
 
 function SearchDropdown({results,onSelect}){
-  if(!results.length) return <div className="dd"><div className="nores">No parts found</div></div>;
-  return <div className="dd">
+  if(!results.length) return<div className="dd"><div className="nores">No parts found</div></div>;
+  return<div className="dd">
     {results.map(r=>{
-      const c=calcMat(r,1);
-      const ds=r.bL?`${r.bL}mm ${c.sd||''}`:'';
-      return <div key={r.id} className="di" onMouseDown={e=>{e.preventDefault();onSelect(r);}}>
+      const c=calcMat(r,1);const ds=r.bL?`${r.bL}mm ${c.sd||''}`:'';
+      return<div key={r.id} className="di" onMouseDown={e=>{e.preventDefault();onSelect(r);}}>
         <div className="dn"><span className={`badge ${bc(r.proc)}`}>{r.proc}</span>{r.name}
           <span style={{fontSize:11,color:'#bbb',marginLeft:4}}>{r.id}</span></div>
         <div className="dm">{r.pn}{r.mat?` · ${r.mat}`:''}{ds?` · Blank: ${ds}`:''}</div>
@@ -344,25 +480,25 @@ function SearchDropdown({results,onSelect}){
 
 // ── NoteForm ──────────────────────────────────────────────────────────
 function NoteForm({db,counter,initial,onSave,onCancelEdit,showToast}){
-  const [items,setItems]       = useState(initial?JSON.parse(JSON.stringify(initial.pts)):[]);
-  const [orderRef,setOrderRef] = useState(initial?.or!=='--'?initial?.or||'':'');
-  const [customer,setCustomer] = useState(initial?.cu!=='--'?initial?.cu||'':'');
-  const [date,setDate]         = useState(initial?.dt||new Date().toISOString().slice(0,10));
-  const [reqDate,setReqDate]   = useState(initial?.rqd||'');
-  const [prepBy,setPrepBy]     = useState(initial?.pb!=='--'?initial?.pb||'':'');
-  const [remarks,setRemarks]   = useState(initial?.rm||'');
-  const [q,setQ]               = useState('');
-  const [showDD,setShowDD]     = useState(false);
-  const [fProc,setFProc]       = useState('');
-  const [fMat,setFMat]         = useState('');
-  const [fCust,setFCust]       = useState('');
-  const searchRef               = useRef(null);
-  const isEdit                  = !!initial;
+  const [items,setItems]       =useState(initial?JSON.parse(JSON.stringify(initial.pts)):[]);
+  const [orderRef,setOrderRef] =useState(initial?.or!=='--'?initial?.or||'':'');
+  const [customer,setCustomer] =useState(initial?.cu!=='--'?initial?.cu||'':'');
+  const [date,setDate]         =useState(initial?.dt||new Date().toISOString().slice(0,10));
+  const [reqDate,setReqDate]   =useState(initial?.rqd||'');
+  const [prepBy,setPrepBy]     =useState(initial?.pb!=='--'?initial?.pb||'':'');
+  const [remarks,setRemarks]   =useState(initial?.rm||'');
+  const [q,setQ]               =useState('');
+  const [showDD,setShowDD]     =useState(false);
+  const [fProc,setFProc]       =useState('');
+  const [fMat,setFMat]         =useState('');
+  const [fCust,setFCust]       =useState('');
+  const [saving,setSaving]     =useState(false);
+  const searchRef               =useRef(null);
+  const isEdit                  =!!initial;
 
   useEffect(()=>{
     function h(e){if(searchRef.current&&!searchRef.current.contains(e.target))setShowDD(false);}
-    document.addEventListener('mousedown',h);
-    return()=>document.removeEventListener('mousedown',h);
+    document.addEventListener('mousedown',h);return()=>document.removeEventListener('mousedown',h);
   },[]);
 
   const results=useCallback(()=>{
@@ -381,47 +517,42 @@ function NoteForm({db,counter,initial,onSave,onCancelEdit,showToast}){
     setItems(prev=>[...prev,{...r,qty:1,received:false,receivedDate:''}]);
     setQ('');setShowDD(false);
   }
-
   const totalWt=items.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
+  const rdStatus=reqDateStatus(reqDate);
 
-  // Urgency warning
-  const rdStatus = reqDateStatus(reqDate);
-
-  function handleSave(){
+  async function handleSave(){
     if(!items.length){showToast('Add at least one part');return;}
     const note={ref:isEdit?initial.ref:fmtRef(counter),or:orderRef||'--',cu:customer||'--',
-      pb:prepBy||'--',dt:date,rqd:reqDate,rm:remarks,pts:[...items]};
-    onSave(note,isEdit);
-    if(!isEdit){setItems([]);setOrderRef('');setCustomer('');setPrepBy('');setRemarks('');setReqDate('');}
-  }
-
-  function handlePrint(){
-    if(!items.length){showToast('Add at least one part first');return;}
-    doPrint({ref:isEdit?initial.ref:fmtRef(counter),or:orderRef||'--',cu:customer||'--',
-      pb:prepBy||'--',dt:date,rqd:reqDate,rm:remarks,pts:items});
+      pb:prepBy||'--',dt:date,rqd:reqDate,rm:remarks,pts:[...items],
+      createdAt:isEdit?(initial.createdAt||Date.now()):Date.now()};
+    if(isEdit&&initial._id) note._id=initial._id;
+    setSaving(true);
+    try{
+      await onSave(note,isEdit);
+      if(!isEdit){setItems([]);setOrderRef('');setCustomer('');setPrepBy('');setRemarks('');setReqDate('');}
+    }catch(e){showToast('Save failed: '+e.message);}
+    finally{setSaving(false);}
   }
 
   const res=results();
-  return <>
+  return<>
     {isEdit&&<div className="edit-banner"><span>✏️ Editing {initial.ref}</span>
       <button className="btn" style={{padding:'5px 12px',fontSize:12}} onClick={onCancelEdit}>✕ Cancel Edit</button></div>}
     <div className="card">
       <div className="ct">Note Details</div>
-      <div className="g4" style={{marginBottom:10}}>
+      <div className="g4">
         <div><label>Order / Customer Ref.</label><input value={orderRef} onChange={e=>setOrderRef(e.target.value)} placeholder="e.g. ORD-2026-045"/></div>
         <div><label>Customer</label>
           <select value={customer} onChange={e=>setCustomer(e.target.value)}>
-            <option value="">-- Select --</option>
-            {CUSTOMERS.map(c=><option key={c}>{c}</option>)}
-          </select>
-        </div>
+            <option value="">-- Select --</option>{CUSTOMERS.map(c=><option key={c}>{c}</option>)}
+          </select></div>
         <div><label>Note Date</label><input type="date" value={date} onChange={e=>setDate(e.target.value)}/></div>
         <div><label>Prepared by</label><input value={prepBy} onChange={e=>setPrepBy(e.target.value)} placeholder="Name"/></div>
       </div>
-      <div className="g3" style={{marginBottom:10}}>
-        <div className={reqDate?`req-date`:''} style={{gridColumn:'1/2'}}>
+      <div className="g3">
+        <div>
           <label style={{color:reqDate?'#c0621a':'#999',fontWeight:reqDate?700:500}}>
-            📅 Material Required By {reqDate&&rdStatus&&<span className={`reqdate-badge ${rdStatus.cls}`}>{rdStatus.label}</span>}
+            📅 Material Required By{reqDate&&rdStatus&&<span className={`reqdate-badge ${rdStatus.cls}`}>{rdStatus.label}</span>}
           </label>
           <input type="date" value={reqDate} onChange={e=>setReqDate(e.target.value)}
             style={reqDate?{borderColor:'#e67e22',background:'#fffbf5'}:{}}/>
@@ -433,7 +564,6 @@ function NoteForm({db,counter,initial,onSave,onCancelEdit,showToast}){
         </div>
       </div>
     </div>
-
     <div className="card">
       <div className="ct">Search &amp; Add Parts</div>
       {db.length===0&&<div className="err-box">⚠️ No parts loaded. Go to <strong>Settings</strong> tab and connect your Google Sheet.</div>}
@@ -454,7 +584,7 @@ function NoteForm({db,counter,initial,onSave,onCancelEdit,showToast}){
         </svg>
         <input value={q} onChange={e=>{setQ(e.target.value);setShowDD(true);}}
           onFocus={()=>q&&setShowDD(true)}
-          placeholder={db.length?`Search ${db.length} parts by name, number or MTI ID...`:'Connect Google Sheet in Settings first...'}
+          placeholder={db.length?`Search ${db.length} parts...`:'Connect Google Sheet in Settings first...'}
           autoComplete="off" disabled={db.length===0}/>
         {showDD&&res.length>0&&<SearchDropdown results={res} onSelect={addPart}/>}
         {showDD&&q&&res.length===0&&<div className="dd"><div className="nores">No parts found</div></div>}
@@ -467,71 +597,61 @@ function NoteForm({db,counter,initial,onSave,onCancelEdit,showToast}){
               onRemove={i=>setItems(prev=>prev.filter((_,j)=>j!==i))}/>)}
       </div>
     </div>
-
     {items.length>0&&<div className="sumbar">
       <div className="ci"><div className="cl">Items</div><div className="cv">{items.length}</div></div>
       <div className="ci"><div className="cl">Total Pieces</div><div className="cv">{items.reduce((s,p)=>s+p.qty,0)} pcs</div></div>
       <div className="ci"><div className="cl">Est. Total Weight</div><div className="cv">{(Math.round(totalWt*1000)/1000).toFixed(3)} kg</div></div>
       {reqDate&&rdStatus&&<div className="ci"><div className="cl">Required By</div>
-        <div className="cv" style={{color:rdStatus.cls==='urgent'?'#c0392b':rdStatus.cls==='soon'?'#b7770d':'#27ae60'}}>{reqDate} <span style={{fontSize:12,fontWeight:400}}>({rdStatus.label})</span></div></div>}
+        <div className="cv" style={{color:rdStatus.cls==='urgent'?'#c0392b':rdStatus.cls==='soon'?'#b7770d':'#27ae60'}}>{reqDate} ({rdStatus.label})</div></div>}
     </div>}
-
     <div className="acts">
       {!isEdit&&<button className="btn" onClick={()=>{setItems([]);setOrderRef('');setRemarks('');setCustomer('');setPrepBy('');setReqDate('');}}>Clear</button>}
-      <button className="btn bout" onClick={handlePrint}>🖨 Print / PDF</button>
-      <button className="btn bblu" onClick={handleSave}>{isEdit?'💾 Save Changes':'💾 Save Note'}</button>
+      <button className="btn bout" onClick={()=>{if(!items.length){showToast('Add at least one part first');return;}doPrint({ref:isEdit?initial.ref:fmtRef(counter),or:orderRef||'--',cu:customer||'--',pb:prepBy||'--',dt:date,rqd:reqDate,rm:remarks,pts:items});}}>🖨 Print / PDF</button>
+      <button className="btn bblu" onClick={handleSave} disabled={saving}>{saving?'Saving…':isEdit?'💾 Save Changes':'💾 Save Note'}</button>
     </div>
   </>;
 }
 
-// ── NoteDetail (expandable receive panel) ─────────────────────────────
-function NoteDetail({note, onUpdateReceived}){
-  const total  = note.pts.length;
-  const recv   = note.pts.filter(p=>p.received).length;
-  const pct    = total ? Math.round((recv/total)*100) : 0;
-
+// ── NoteDetail ────────────────────────────────────────────────────────
+function NoteDetail({note,onUpdateReceived}){
+  const total=note.pts.length,recv=note.pts.filter(p=>p.received).length;
+  const pct=total?Math.round((recv/total)*100):0;
   function toggle(idx){
-    const updated = note.pts.map((p,i)=>{
+    const updated=note.pts.map((p,i)=>{
       if(i!==idx) return p;
-      const nowReceived = !p.received;
-      return{...p, received:nowReceived, receivedDate:nowReceived?new Date().toISOString().slice(0,10):''};
+      const nowRecv=!p.received;
+      return{...p,received:nowRecv,receivedDate:nowRecv?new Date().toISOString().slice(0,10):''};
     });
     onUpdateReceived(updated);
   }
-
   function markAll(val){
-    const today = new Date().toISOString().slice(0,10);
-    const updated = note.pts.map(p=>({...p,received:val,receivedDate:val?today:''}));
-    onUpdateReceived(updated);
+    const today=new Date().toISOString().slice(0,10);
+    onUpdateReceived(note.pts.map(p=>({...p,received:val,receivedDate:val?today:''})));
   }
-
-  return <div className="detail-panel">
+  return<div className="detail-panel">
     <div className="detail-header">
       <h4>Material Receipt — {note.ref}</h4>
-      <div style={{display:'flex',alignItems:'center',gap:8}}>
-        <span className="detail-progress">{recv} / {total} received ({pct}%)</span>
+      <div style={{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}}>
+        <span style={{fontSize:12,color:'#888'}}>{recv}/{total} received ({pct}%)</span>
         {recv<total
           ?<button className="iBtn" style={{fontSize:11,padding:'4px 10px'}} onClick={()=>markAll(true)}>✓ Mark all received</button>
           :<button className="iBtn" style={{fontSize:11,padding:'4px 10px'}} onClick={()=>markAll(false)}>↩ Reset all</button>}
       </div>
     </div>
-    {total>0&&<div className="progress-bar-wrap">
+    <div className="progress-bar-wrap">
       <div className="progress-bar" style={{width:`${pct}%`,background:pct===100?'#27ae60':pct>0?'#f39c12':'#e8eaf0'}}></div>
-    </div>}
+    </div>
     {note.pts.map((p,i)=>{
-      const c = calcMat(p,p.qty);
-      return <div key={p.id} className={`line-row ${p.received?'received':''}`}>
+      const c=calcMat(p,p.qty);
+      return<div key={p.id} className={`line-row ${p.received?'received':''}`}>
         <div className={`line-check ${p.received?'checked':''}`} onClick={()=>toggle(i)}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <polyline points="2,6 5,9 10,3" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
         <div className="line-info">
-          <div className="line-name">
-            <span className={`badge ${bc(p.proc)}`} style={{marginRight:6}}>{p.proc}</span>
-            {p.name}
-            <span style={{fontSize:11,color:'#bbb',marginLeft:6,fontWeight:400}}>{p.id}</span>
-          </div>
+          <div className="line-name"><span className={`badge ${bc(p.proc)}`} style={{marginRight:6}}>{p.proc}</span>{p.name}
+            <span style={{fontSize:11,color:'#bbb',marginLeft:6,fontWeight:400}}>{p.id}</span></div>
           <div className="line-meta">{p.pn}{p.mat?` · ${p.mat}`:''} · Qty: <strong>{p.qty} pcs</strong></div>
           {c.tL>0&&<div className="line-calc">{c.sd} · {c.tL} mm · {c.wt} kg</div>}
           {p.received&&<div className="line-recv-info">✓ Received on {p.receivedDate||'—'}</div>}
@@ -543,34 +663,27 @@ function NoteDetail({note, onUpdateReceived}){
 
 // ── History Tab ───────────────────────────────────────────────────────
 function HistoryTab({notes,onEdit,onDuplicate,onDelete,onUpdateNote}){
-  const [expandedIdx, setExpandedIdx] = useState(null);
-  const [confirm, setConfirm]         = useState(null);
+  const [expandedIdx,setExpandedIdx]=useState(null);
+  const [confirm,setConfirm]=useState(null);
 
   function pillForStatus(s){
-    if(s==='done')    return <span className="spill spill-done">✓ Fully Received</span>;
-    if(s==='partial') return <span className="spill spill-partial">◑ Partially Received</span>;
-    return <span className="spill spill-open">Open</span>;
+    if(s==='done')    return<span className="spill spill-done">✓ Fully Received</span>;
+    if(s==='partial') return<span className="spill spill-partial">◑ Partially Received</span>;
+    return<span className="spill spill-open">Open</span>;
   }
 
-  if(!notes.length) return <div className="empty" style={{marginTop:'2rem'}}>No saved notes yet.<br/>Create your first demand note in the New Note tab.</div>;
+  if(!notes.length) return<div className="empty" style={{marginTop:'2rem'}}>No saved notes yet.<br/>Create your first demand note in the New Note tab.</div>;
 
-  return <div>
+  return<div>
     {notes.map((n,i)=>{
-      const tw     = n.pts.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
-      const status = noteReceivedStatus(n);
-      const rdSt   = reqDateStatus(n.rqd);
-      const recv   = n.pts.filter(p=>p.received).length;
-      const isOpen = expandedIdx===i;
-
-      const meta=[
-        n.or!=='--'?`Order: ${n.or}`:null,
-        n.cu!=='--'?n.cu:null,
-        `${n.pts.length} part(s)`,
-        `${(Math.round(tw*1000)/1000).toFixed(3)} kg`,
-        n.dt
-      ].filter(Boolean).join(' · ');
-
-      return <div key={i} className={`hcard ${status==='done'?'fully-received':status==='partial'?'partially-received':''}`}>
+      const tw=n.pts.reduce((s,p)=>s+calcMat(p,p.qty).wt,0);
+      const status=noteReceivedStatus(n);
+      const rdSt=reqDateStatus(n.rqd);
+      const recv=n.pts.filter(p=>p.received).length;
+      const isOpen=expandedIdx===i;
+      const meta=[n.or!=='--'?`Order: ${n.or}`:null,n.cu!=='--'?n.cu:null,
+        `${n.pts.length} part(s)`,`${(Math.round(tw*1000)/1000).toFixed(3)} kg`,n.dt].filter(Boolean).join(' · ');
+      return<div key={n._id||i} className={`hcard ${status==='done'?'fully-received':status==='partial'?'partially-received':''}`}>
         <div className="hcard-top" onClick={()=>setExpandedIdx(isOpen?null:i)}>
           <div className="hcard-meta">
             <div style={{display:'flex',alignItems:'center',gap:8,marginBottom:4,flexWrap:'wrap'}}>
@@ -603,64 +716,60 @@ function HistoryTab({notes,onEdit,onDuplicate,onDelete,onUpdateNote}){
             <div style={{fontSize:11,color:'#bbb',paddingRight:2}}>{isOpen?'▲ Hide details':'▼ View & mark received'}</div>
           </div>
         </div>
-
-        {isOpen&&<NoteDetail note={n} onUpdateReceived={updatedPts=>{
-          onUpdateNote(i,{...n,pts:updatedPts});
-        }}/>}
+        {isOpen&&<NoteDetail note={n} onUpdateReceived={updatedPts=>onUpdateNote(i,{...n,pts:updatedPts})}/>}
       </div>;
     })}
     {confirm&&<ConfirmModal title="Delete Note" danger={true}
-      message={`Are you sure you want to delete ${confirm.ref}? This cannot be undone.`}
+      message={`Delete ${confirm.ref}? This cannot be undone.`}
       onConfirm={()=>{onDelete(confirm.idx);setConfirm(null);}}
       onCancel={()=>setConfirm(null)}/>}
   </div>;
 }
 
 // ── Settings Tab ──────────────────────────────────────────────────────
-function SettingsTab({settings,onSave,onSync,dbSize,syncStatus}){
+function SettingsTab({settings,onSave,onSync,dbSize,syncStatus,fbConnected,onConfigFirebase}){
   const [url,setUrl]=useState(settings.appsScriptUrl||'');
-  const statusColor=syncStatus==='ok'?'green':syncStatus==='loading'?'yellow':'red';
-  const statusText=syncStatus==='ok'?`Connected · ${dbSize} parts loaded`
-    :syncStatus==='loading'?'Connecting...'
-    :syncStatus==='error'?'Connection failed — check URL'
-    :'Not connected';
-  return <div>
+  const fbCfg=loadFbConfig();
+  return<div>
+    {/* Firebase status */}
+    <div className={`fb-bar ${fbConnected?'connected':fbCfg?'connecting':'disconnected'}`}>
+      <div className={`fb-dot ${fbConnected?'green':fbCfg?'yellow':'red'}`}></div>
+      <span>{fbConnected?'Firebase connected — notes sync across all devices':fbCfg?'Connecting to Firebase…':'Firebase not configured — notes saved locally only'}</span>
+      <button className="iBtn" style={{marginLeft:'auto',fontSize:11,padding:'4px 10px'}} onClick={onConfigFirebase}>
+        {fbCfg?'⚙️ Update Config':'🔥 Connect Firebase'}
+      </button>
+    </div>
+    {/* Google Sheet */}
     <div className="card">
-      <div className="ct">Google Sheets Connection</div>
-      <div className="sync-row">
-        <div className={`sync-dot ${syncStatus?statusColor:'red'}`}></div>
-        <span style={{fontSize:13,color:'#555'}}>{statusText}</span>
-      </div>
+      <div className="ct">Google Sheet Connection (Parts Database)</div>
       <div className="set-row">
         <label>Apps Script Web App URL</label>
         <input value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://script.google.com/macros/s/YOUR_ID/exec"/>
-        <div className="set-hint">Paste your deployed Google Apps Script URL here.</div>
+        <div className="set-hint">Parts are fetched live from your Google Sheet via Apps Script.</div>
       </div>
       <div className="acts" style={{marginTop:0}}>
         <button className="btn bblu" onClick={()=>{onSave({appsScriptUrl:url});onSync(url);}}>Save &amp; Connect</button>
-        {settings.appsScriptUrl&&<button className="btn bout" onClick={()=>onSync(url)}>🔄 Sync Now</button>}
+        {settings.appsScriptUrl&&<button className="btn bout" onClick={()=>onSync(url)}>🔄 Sync Parts Now</button>}
+        {dbSize>0&&<span style={{fontSize:12,color:'#27ae60',alignSelf:'center'}}>✓ {dbSize} parts loaded</span>}
       </div>
     </div>
+    {/* Apps Script code */}
     <div className="card">
-      <div className="ct">Apps Script Code — paste this in Extensions → Apps Script</div>
+      <div className="ct">Apps Script Code — paste in Extensions → Apps Script</div>
       <pre style={{background:'#f4f5f7',padding:'1rem',borderRadius:8,fontSize:11,lineHeight:1.6,overflowX:'auto',whiteSpace:'pre-wrap'}}>{`function doGet(e) { return getParts(); }
-
 function getParts() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var partsSheet = ss.getSheetByName('Parts');
-  var matSheet   = ss.getSheetByName('Materials');
-  var custSheet  = ss.getSheetByName('Customers');
-  var matData = matSheet.getDataRange().getValues();
-  var matMap={}, denMap={};
+  var ss=SpreadsheetApp.getActiveSpreadsheet();
+  var partsSheet=ss.getSheetByName('Parts');
+  var matSheet=ss.getSheetByName('Materials');
+  var custSheet=ss.getSheetByName('Customers');
+  var matData=matSheet.getDataRange().getValues(),matMap={},denMap={};
   for(var i=1;i<matData.length;i++){matMap[matData[i][0]]=matData[i][1];denMap[matData[i][0]]=matData[i][4];}
-  var custData=custSheet.getDataRange().getValues();
-  var custMap={};
+  var custData=custSheet.getDataRange().getValues(),custMap={};
   for(var i=1;i<custData.length;i++){custMap[custData[i][0]]=custData[i][1];}
-  var data=partsSheet.getDataRange().getValues();
-  var headers=data[0], results=[];
+  var data=partsSheet.getDataRange().getValues(),headers=data[0],results=[];
   function col(row,name){var idx=headers.indexOf(name);return idx>=0?row[idx]:null;}
   for(var i=1;i<data.length;i++){
-    var row=data[i], matId=col(row,'MaterialID (Ref)'), custId=col(row,'Customer'), id=col(row,'PartID');
+    var row=data[i],matId=col(row,'MaterialID (Ref)'),custId=col(row,'Customer'),id=col(row,'PartID');
     if(!id) continue;
     results.push({id:String(id),pn:String(col(row,'PartNumber')||''),name:String(col(row,'PartName')||''),
       mat:String(matMap[matId]||''),proc:String(col(row,'Process')||''),cust:String(custMap[custId]||''),
@@ -671,7 +780,7 @@ function getParts() {
   return ContentService.createTextOutput(JSON.stringify(results)).setMimeType(ContentService.MimeType.JSON);
 }`}</pre>
       <div style={{fontSize:12,color:'#888',marginTop:8,lineHeight:1.6}}>
-        After pasting: <strong>Deploy → New deployment → Web app</strong> · Execute as: <em>Me</em> · Access: <em>Anyone</em> · Copy the URL and paste above.
+        <strong>Deploy → New deployment → Web app</strong> · Execute as: <em>Me</em> · Access: <em>Anyone</em>
       </div>
     </div>
   </div>;
@@ -679,25 +788,36 @@ function getParts() {
 
 // ── App root ──────────────────────────────────────────────────────────
 function App(){
-  const stored  = loadStore();
-  const settings = loadSettings();
-  const [tab,setTab]             = useState(0);
-  const [db,setDb]               = useState([]);
-  const [syncStatus,setSyncStatus] = useState(settings.appsScriptUrl?'loading':null);
-  const [notes,setNotes]         = useState(stored.notes);
-  const [counter,setCounter]     = useState(stored.counter);
-  const [editing,setEditing]     = useState(null);
-  const [editIdx,setEditIdx]     = useState(null);
-  const [toast,setToast]         = useState(null);
-  const [showPWA,setShowPWA]     = useState(false);
-  const [cfg,setCfg]             = useState(settings);
-  const toastRef                 = useRef(null);
-  const deferredPrompt           = useRef(null);
+  const settings=loadSettings();
+  const [tab,setTab]               =useState(0);
+  const [db,setDb]                 =useState([]);
+  const [syncStatus,setSyncStatus] =useState(settings.appsScriptUrl?'loading':null);
+  const [notes,setNotes]           =useState([]);
+  const [fbConnected,setFbConnected]=useState(false);
+  const [fbError,setFbError]       =useState(null);
+  const [counter,setCounter]       =useState(loadCounter());
+  const [editing,setEditing]       =useState(null);
+  const [editIdx,setEditIdx]       =useState(null);
+  const [toast,setToast]           =useState(null);
+  const [showPWA,setShowPWA]       =useState(false);
+  const [showFbModal,setShowFbModal]=useState(false);
+  const [cfg,setCfg]               =useState(settings);
+  const toastRef                   =useRef(null);
+  const deferredPrompt             =useRef(null);
 
   useEffect(()=>{
+    // Attach Firebase callback
+    window.__onNotesUpdate=(notesFromFb,err)=>{
+      if(err){setFbConnected(false);setFbError(err);showToast('Firebase error: '+err);}
+      else{setFbConnected(true);setFbError(null);setNotes(notesFromFb||[]);}
+    };
+    // If no firebase configured show modal after small delay
+    const fbCfg=loadFbConfig();
+    if(!fbCfg) setTimeout(()=>setShowFbModal(true),1000);
     if(settings.appsScriptUrl) doSync(settings.appsScriptUrl);
     window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt.current=e;setShowPWA(true);});
     window.addEventListener('appinstalled',()=>setShowPWA(false));
+    return()=>{window.__onNotesUpdate=null;};
   },[]);
 
   async function doSync(url){
@@ -709,25 +829,54 @@ function App(){
 
   function showToast(msg){setToast(msg);clearTimeout(toastRef.current);toastRef.current=setTimeout(()=>setToast(null),2800);}
 
-  function persist(newNotes,newCounter){setNotes(newNotes);setCounter(newCounter);saveStore(newCounter,newNotes);}
-
-  function handleSave(note,isEdit){
-    if(isEdit){persist(notes.map((n,i)=>i===editIdx?note:n),counter);setEditing(null);setEditIdx(null);showToast(`${note.ref} updated`);}
-    else{persist([note,...notes],counter+1);showToast(`Saved ${note.ref}`);}
+  async function handleSave(note,isEdit){
+    try{
+      await window.__saveNote(note);
+      const newCounter=isEdit?counter:counter+1;
+      setCounter(newCounter);saveCounter(newCounter);
+      if(isEdit){setEditing(null);setEditIdx(null);showToast(`${note.ref} updated`);}
+      else showToast(`Saved ${note.ref}`);
+    }catch(e){
+      showToast('Save failed: '+e.message);
+      throw e;
+    }
   }
+
   function handleEdit(idx){setEditing(JSON.parse(JSON.stringify(notes[idx])));setEditIdx(idx);setTab(0);window.scrollTo({top:0,behavior:'smooth'});}
-  function handleDuplicate(idx){const copy={...JSON.parse(JSON.stringify(notes[idx])),ref:fmtRef(counter)};persist([copy,...notes],counter+1);showToast(`Duplicated as ${copy.ref}`);}
-  function handleDelete(idx){const ref=notes[idx].ref;persist(notes.filter((_,i)=>i!==idx),counter);showToast(`${ref} deleted`);}
-  function handleUpdateNote(idx,updatedNote){const newNotes=notes.map((n,i)=>i===idx?updatedNote:n);setNotes(newNotes);saveStore(counter,newNotes);}
+  async function handleDuplicate(idx){
+    const copy={...JSON.parse(JSON.stringify(notes[idx])),ref:fmtRef(counter),createdAt:Date.now()};
+    delete copy._id;
+    try{await window.__saveNote(copy);const nc=counter+1;setCounter(nc);saveCounter(nc);showToast(`Duplicated as ${copy.ref}`);}
+    catch(e){showToast('Duplicate failed: '+e.message);}
+  }
+  async function handleDelete(idx){
+    const n=notes[idx];
+    try{if(n._id)await window.__deleteNote(n._id);showToast(`${n.ref} deleted`);}
+    catch(e){showToast('Delete failed: '+e.message);}
+  }
+  async function handleUpdateNote(idx,updatedNote){
+    try{await window.__saveNote(updatedNote);}
+    catch(e){showToast('Update failed: '+e.message);}
+  }
+
+  async function handleFbSave(fbCfg){
+    setShowFbModal(false);
+    const ok=window.__initFirebase(fbCfg);
+    if(!ok) showToast('Firebase init failed — check config');
+    else showToast('Firebase connecting…');
+  }
 
   const totalWt=notes.reduce((s,n)=>s+n.pts.reduce((ss,p)=>ss+calcMat(p,p.qty).wt,0),0);
   const pendingCount=notes.filter(n=>noteReceivedStatus(n)!=='done').length;
 
-  return <div className="app noprint">
+  return<div className="app noprint">
     <div className="hdr">
       <div>
         <h1>MTI &mdash; Material Demand Notes</h1>
-        <p>CNC Machined Parts · {db.length?`${db.length} parts loaded`:'Connect Google Sheet in Settings'}</p>
+        <p>CNC Machined Parts ·{' '}
+          {fbConnected?<span style={{color:'#a8e6c0'}}>☁ Live sync on</span>:<span style={{color:'#f5a623'}}>⚠ Offline mode</span>}
+          {db.length?` · ${db.length} parts`:''}
+        </p>
       </div>
       <div className="rpill">{editing?editing.ref:fmtRef(counter)}</div>
     </div>
@@ -749,6 +898,11 @@ function App(){
       </button>
     </div>
 
+    {!fbConnected&&tab!==2&&notes.length===0&&<div className="err-box" style={{marginBottom:'1rem'}}>
+      🔥 Firebase not connected. Notes will not sync across devices.{' '}
+      <span style={{cursor:'pointer',textDecoration:'underline',fontWeight:600}} onClick={()=>setShowFbModal(true)}>Connect now →</span>
+    </div>}
+
     {syncStatus==='loading'&&tab!==2&&<div style={{background:'#fff',border:'1px solid #e2e5eb',borderRadius:10,padding:'1.5rem',marginBottom:'1rem',textAlign:'center'}}>
       <div className="spinner"></div>
       <div style={{fontSize:13,color:'#888'}}>Connecting to Google Sheet…</div>
@@ -758,8 +912,15 @@ function App(){
       initial={editing} onSave={handleSave} onCancelEdit={()=>{setEditing(null);setEditIdx(null);}} showToast={showToast}/>}
     {tab===1&&<HistoryTab notes={notes} onEdit={handleEdit} onDuplicate={handleDuplicate}
       onDelete={handleDelete} onUpdateNote={handleUpdateNote}/>}
-    {tab===2&&<SettingsTab settings={cfg} onSave={s=>{const n={...cfg,...s};setCfg(n);saveSettings(n);}}
-      onSync={doSync} dbSize={db.length} syncStatus={syncStatus}/>}
+    {tab===2&&<SettingsTab settings={cfg}
+      onSave={s=>{const n={...cfg,...s};setCfg(n);saveSettings(n);}}
+      onSync={doSync} dbSize={db.length} syncStatus={syncStatus}
+      fbConnected={fbConnected} onConfigFirebase={()=>setShowFbModal(true)}/>}
+
+    {showFbModal&&<FirebaseConfigModal
+      existingCfg={loadFbConfig()}
+      onSave={handleFbSave}
+      onClose={()=>setShowFbModal(false)}/>}
 
     {toast&&<Toast msg={toast}/>}
 
@@ -777,12 +938,13 @@ function App(){
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
+
 <script>
 const manifest={name:"MTI Material Demand Notes",short_name:"MTI Demand",start_url:".",display:"standalone",background_color:"#f0f2f6",theme_color:"#1a3a6e",orientation:"portrait-primary",icons:[{src:"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='24' fill='%231a3a6e'/><text x='50%' y='58%' font-family='Arial' font-weight='800' font-size='80' fill='white' text-anchor='middle' dominant-baseline='middle'>MTI</text></svg>`),sizes:"192x192",type:"image/svg+xml",purpose:"any maskable"}]};
 const b=new Blob([JSON.stringify(manifest)],{type:'application/json'});
 document.getElementById('pwa-manifest').href=URL.createObjectURL(b);
 if('serviceWorker' in navigator){
-  const sw=`const C='mti-v3';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request))));`;
+  const sw=`const C='mti-v4';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request))));`;
   navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'application/javascript'})),{scope:'./'});
 }
 </script>
